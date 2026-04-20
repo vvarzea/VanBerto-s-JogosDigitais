@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>VanBerto's — Jogos Internet Segura 🛡️</title>
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{--bg:#05091a;--card:rgba(14,18,50,0.97);--gold:#00e5ff;--green:#00c853;--red:#ff2d55;--orange:#ff9800;--purple:#7c3aed;}
+html,body{width:100%;min-height:100%;background:var(--bg);font-family:'Nunito',sans-serif;color:#fff;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 20%,rgba(0,229,255,.15),transparent 55%),
+    radial-gradient(ellipse at 80% 80%,rgba(0,200,83,.12),transparent 55%),
+    linear-gradient(160deg,#02040f,#060a1e,#080520);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(1.5px 1.5px at 8% 15%,rgba(0,229,255,.5),transparent),
+    radial-gradient(1px 1px at 25% 55%,rgba(0,200,83,.4),transparent),
+    radial-gradient(2px 2px at 42% 8%,rgba(255,255,255,.4),transparent),
+    radial-gradient(1px 1px at 70% 35%,rgba(0,229,255,.4),transparent),
+    radial-gradient(1.5px 1.5px at 88% 8%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 15% 80%,rgba(0,200,83,.4),transparent);
+  animation:twk 4s ease-in-out infinite alternate;}
+@keyframes twk{0%{opacity:.4;}100%{opacity:1;}}
+#app{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:12px 10px 40px;gap:14px;min-height:100vh;}
+
+/* ── HEADER ── */
+header{width:100%;max-width:700px;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(5,5,20,.98),rgba(10,10,28,.95));
+  border:1px solid rgba(0,229,255,.25);border-radius:18px;padding:10px 16px;backdrop-filter:blur(14px);
+  box-shadow:0 4px 24px rgba(0,0,0,.5);}
+.htitle{font-family:'Boogaloo',cursive;font-size:clamp(12px,3.5vw,19px);color:var(--gold);text-shadow:0 0 16px rgba(0,229,255,.5);}
+.hinfo{display:flex;gap:8px;align-items:center;}
+#timer{font-family:'Boogaloo',cursive;font-size:clamp(13px,3.5vw,18px);color:#fff;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:3px 10px;}
+#scoreDisplay{font-family:'Boogaloo',cursive;font-size:clamp(12px,3vw,16px);color:var(--gold);white-space:nowrap;}
+.hbtn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:#fff;
+  border-radius:9px;width:34px;height:34px;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;font-size:15px;touch-action:manipulation;transition:all .15s;}
+.hbtn:active{transform:scale(.88);}
+
+/* ── VANBERTO ── */
+#vbCompanion{width:100%;max-width:700px;display:flex;align-items:flex-start;gap:6px;padding:0 4px;}
+@keyframes vbIdle{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+@keyframes vbCelebrate{0%{transform:translateY(0) rotate(0);}20%{transform:translateY(-14px) rotate(-8deg);}40%{transform:translateY(0) rotate(8deg);}60%{transform:translateY(-10px) rotate(-5deg);}80%{transform:translateY(0) rotate(3deg);}100%{transform:translateY(0) rotate(0);}}
+@keyframes vbWaveHand{0%,100%{transform:rotate(0);}25%{transform:rotate(-25deg);}50%{transform:rotate(0);}75%{transform:rotate(-25deg);}}
+@keyframes vbBlink{0%,92%,100%{transform:scaleY(0);}95%{transform:scaleY(1);}}
+@keyframes vbd{0%{transform:translateY(0);}15%{transform:translateY(-16px) rotate(-12deg);}30%{transform:translateY(0);}45%{transform:translateY(-16px) rotate(12deg);}60%{transform:translateY(0);}100%{transform:translateY(0);}}
+@keyframes vbShake{0%,100%{transform:translateX(0) rotate(0);}20%{transform:translateX(-8px) rotate(-5deg);}40%{transform:translateX(8px) rotate(5deg);}60%{transform:translateX(-6px) rotate(-3deg);}80%{transform:translateX(6px) rotate(3deg);}}
+#vbBubble{background:linear-gradient(145deg,rgba(6,10,30,.94),rgba(12,16,42,.92));
+  border:1.5px solid rgba(0,229,255,.40);border-radius:18px;padding:10px 16px;
+  font-family:'Boogaloo',cursive;color:#00e5ff;font-size:clamp(12px,3vw,14px);line-height:1.5;
+  position:relative;max-width:360px;margin-top:6px;
+  box-shadow:0 4px 24px rgba(0,0,0,.35),0 0 18px rgba(0,229,255,.08),inset 0 1px 0 rgba(255,255,255,.05);
+  animation:bubblePop .35s ease-out;}
+@keyframes bubblePop{0%{transform:scale(.85);opacity:0;}100%{transform:scale(1);opacity:1;}}
+#vbBubble::before{content:'';position:absolute;left:-11px;top:14px;border-top:7px solid transparent;border-bottom:7px solid transparent;border-right:11px solid rgba(0,229,255,.40);}
+#vbBubble::after{content:'';position:absolute;left:-8px;top:15px;border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:9px solid rgba(8,12,34,.94);}
+
+/* ── SHARED ── */
+.panel{width:100%;max-width:700px;background:var(--card);border:2px solid rgba(0,229,255,.22);border-radius:20px;padding:16px;
+  box-shadow:0 12px 48px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(14px);
+  animation:panelSlideIn .25s ease-out;}
+@keyframes panelSlideIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.panel-title{font-family:'Boogaloo',cursive;color:var(--gold);font-size:clamp(14px,4vw,18px);margin-bottom:4px;}
+.panel-sub{color:rgba(255,255,255,.62);font-size:clamp(11px,2.8vw,13px);margin-bottom:14px;}
+.round-label{font-family:'Boogaloo',cursive;font-size:clamp(11px,2.5vw,13px);color:rgba(0,229,255,.55);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.explanation-box{margin-top:14px;padding:12px 14px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.25);border-radius:12px;font-size:clamp(11px,2.8vw,13px);color:rgba(255,255,255,.7);line-height:1.6;animation:fadeIn .4s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.explanation-box strong{color:#00e5ff;}
+.next-btn{margin-top:14px;font-family:'Boogaloo',cursive;background:linear-gradient(135deg,#005f8c,#0094c8,#00b4d8);
+  border:none;color:#fff;font-size:clamp(15px,4vw,18px);padding:11px 36px;border-radius:50px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,180,216,.35);transition:transform .12s;touch-action:manipulation;display:block;margin-left:auto;margin-right:auto;}
+.next-btn:hover{transform:translateY(-2px);}
+.next-btn:active{transform:scale(.96);}
+@keyframes cardPop{0%{transform:scale(1);}40%{transform:scale(1.05);}100%{transform:scale(1);}}
+@keyframes cardShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* ── PROGRESS ── */
+.prog-wrap{width:100%;max-width:700px;}
+.prog-bar-bg{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,#00e5ff,#00c853);border-radius:99px;transition:width .5s ease;width:0%;}
+.prog-label{font-family:'Boogaloo',cursive;font-size:12px;color:rgba(0,229,255,.6);text-align:right;margin-top:3px;}
+
+/* ── MODO 1 CAÇA ── */
+.behaviors-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;}
+@media(max-width:420px){.behaviors-grid{grid-template-columns:1fr;}}
+.bcard{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.10);border-radius:14px;padding:12px 14px;
+  cursor:pointer;font-family:'Boogaloo',cursive;font-size:clamp(12px,3.2vw,15px);color:rgba(255,255,255,.92);
+  line-height:1.4;transition:all .2s;touch-action:manipulation;display:flex;align-items:center;gap:10px;min-height:60px;position:relative;overflow:hidden;}
+.bcard:hover{border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.06);transform:translateY(-1px);}
+.bcard .bicon{font-size:clamp(18px,5vw,22px);flex-shrink:0;}
+.bcard.correct{border-color:var(--green)!important;background:rgba(0,200,83,.15)!important;color:#00e676!important;animation:cardPop .4s ease;}
+.bcard.wrong{border-color:var(--red)!important;background:rgba(255,45,85,.15)!important;color:#ff6b8a!important;animation:cardShake .35s ease;}
+.bcard.reveal-safe{border-color:rgba(0,200,83,.4)!important;background:rgba(0,200,83,.06)!important;}
+.bcard.reveal-danger{border-color:rgba(255,45,85,.4)!important;background:rgba(255,45,85,.06)!important;opacity:.7;}
+.bcard.disabled{pointer-events:none;}
+.badge-corner{position:absolute;top:6px;right:8px;font-size:13px;}
+
+/* ── MODO 2 SENHA ── */
+.senha-display{font-family:'Boogaloo',cursive;font-size:clamp(20px,6vw,32px);letter-spacing:4px;text-align:center;
+  padding:16px;background:rgba(0,0,0,.3);border:2px solid rgba(255,255,255,.12);border-radius:14px;
+  margin-bottom:10px;word-break:break-all;min-height:58px;display:flex;align-items:center;justify-content:center;transition:all .3s;}
+.senha-display.weak{border-color:rgba(255,45,85,.4);color:rgba(255,150,150,.9);}
+.senha-display.medium{border-color:rgba(255,152,0,.5);color:rgba(255,200,100,.9);}
+.senha-display.strong{border-color:rgba(0,200,83,.5);color:rgba(100,255,150,.9);}
+.senha-display.perfect{border-color:var(--gold);color:var(--gold);animation:perfectPulse 1s ease-in-out infinite alternate;}
+@keyframes perfectPulse{from{box-shadow:0 0 16px rgba(0,229,255,.2);}to{box-shadow:0 0 36px rgba(0,229,255,.5);}}
+.strength-bar{display:flex;gap:4px;margin-bottom:10px;}
+.strength-seg{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.08);transition:all .35s;}
+.strength-seg.s1{background:#ff2d55;}.strength-seg.s2{background:#ff9800;}.strength-seg.s3{background:#ffd600;}.strength-seg.s4{background:#00c853;}
+.strength-label{font-family:'Boogaloo',cursive;font-size:12px;text-align:center;margin-bottom:10px;}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+@media(max-width:420px){.rules-grid{grid-template-columns:1fr;}}
+.rule-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.08);border-radius:10px;font-family:'Boogaloo',cursive;font-size:clamp(11px,3vw,13px);color:rgba(255,255,255,.5);transition:all .3s;}
+.rule-item.done{border-color:rgba(0,200,83,.4);background:rgba(0,200,83,.08);color:#00e676;}
+.rule-item .r-icon{font-size:16px;flex-shrink:0;}
+.actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(max-width:420px){.actions-grid{grid-template-columns:1fr;}}
+.action-btn{font-family:'Boogaloo',cursive;font-size:clamp(11px,3vw,13px);padding:9px 10px;border-radius:12px;cursor:pointer;
+  border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:rgba(255,255,255,.75);
+  transition:all .2s;touch-action:manipulation;display:flex;align-items:center;gap:8px;line-height:1.3;}
+.action-btn:hover:not(:disabled){border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.08);color:#fff;transform:translateY(-1px);}
+.action-btn:disabled{opacity:.3;cursor:not-allowed;}
+.action-btn .a-icon{font-size:17px;flex-shrink:0;}
+.action-btn.used{border-color:rgba(0,200,83,.4)!important;background:rgba(0,200,83,.08)!important;color:#00e676!important;pointer-events:none;}
+.coin-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.25);border-radius:20px;font-family:'Boogaloo',cursive;font-size:13px;color:#ffd600;margin-top:10px;}
+
+/* ── MODO 3 PHISHING ── */
+.email-card{background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.10);border-radius:16px;overflow:hidden;margin-bottom:14px;}
+.email-header{background:rgba(255,255,255,.05);padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);}
+.email-field{display:flex;gap:8px;margin-bottom:4px;font-size:clamp(11px,2.8vw,13px);}
+.email-field-label{color:rgba(0,229,255,.6);font-family:'Boogaloo',cursive;white-space:nowrap;min-width:54px;}
+.email-field-val{color:rgba(255,255,255,.75);word-break:break-all;}
+.email-body{padding:12px 14px;font-size:clamp(11px,2.8vw,13px);color:rgba(255,255,255,.88);line-height:1.7;}
+.email-body .link-fake{color:#4fc3f7;text-decoration:underline;cursor:default;}
+.email-body .highlight-red{color:#ff6b8a;background:rgba(255,45,85,.12);padding:1px 4px;border-radius:4px;}
+.email-body .highlight-green{color:#00e676;background:rgba(0,200,83,.10);padding:1px 4px;border-radius:4px;}
+.verdict-row{display:flex;gap:12px;margin-top:4px;}
+.verdict-btn{flex:1;font-family:'Boogaloo',cursive;font-size:clamp(14px,4vw,18px);padding:13px 10px;border-radius:14px;
+  cursor:pointer;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);
+  color:rgba(255,255,255,.8);transition:all .22s;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:8px;}
+.verdict-btn:hover{transform:translateY(-2px);}
+.verdict-btn.phish-btn:hover{border-color:rgba(255,45,85,.5);background:rgba(255,45,85,.10);color:#ff6b8a;}
+.verdict-btn.legit-btn:hover{border-color:rgba(0,200,83,.5);background:rgba(0,200,83,.10);color:#00e676;}
+.verdict-btn.correct{animation:cardPop .4s ease;}
+.verdict-btn.phish-btn.correct{border-color:var(--red)!important;background:rgba(255,45,85,.2)!important;color:#ff6b8a!important;}
+.verdict-btn.legit-btn.correct{border-color:var(--green)!important;background:rgba(0,200,83,.2)!important;color:#00e676!important;}
+.verdict-btn.wrong{border-color:rgba(255,152,0,.5)!important;background:rgba(255,152,0,.1)!important;color:#ffd600!important;animation:cardShake .35s ease;}
+.verdict-btn.disabled{pointer-events:none;}
+.clue-list{margin-top:12px;list-style:none;display:flex;flex-direction:column;gap:6px;}
+.clue-list li{display:flex;align-items:flex-start;gap:8px;font-size:clamp(11px,2.8vw,13px);color:rgba(255,255,255,.65);line-height:1.5;}
+.clue-list li .ci{flex-shrink:0;}
+
+/* ── MODO 4 ESCOLHAS DIGITAIS ── */
+.scenario-box{background:rgba(0,229,255,.04);border:1.5px solid rgba(0,229,255,.18);border-radius:14px;padding:14px;margin-bottom:14px;font-size:clamp(13px,3.5vw,15px);color:rgba(255,255,255,.85);line-height:1.7;font-family:'Boogaloo',cursive;}
+.scenario-box .scene-icon{font-size:32px;display:block;margin-bottom:8px;}
+.choices-list{display:flex;flex-direction:column;gap:9px;}
+.choice-btn{font-family:'Boogaloo',cursive;font-size:clamp(12px,3.2vw,15px);padding:13px 16px;border-radius:14px;
+  cursor:pointer;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);
+  color:rgba(255,255,255,.8);line-height:1.4;transition:all .2s;touch-action:manipulation;text-align:left;display:flex;align-items:center;gap:10px;}
+.choice-btn:hover{border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.06);transform:translateX(3px);}
+.choice-btn .ch-icon{font-size:20px;flex-shrink:0;}
+.choice-btn.good{border-color:var(--green)!important;background:rgba(0,200,83,.15)!important;color:#00e676!important;animation:cardPop .4s ease;}
+.choice-btn.bad{border-color:var(--red)!important;background:rgba(255,45,85,.12)!important;color:#ff6b8a!important;animation:cardShake .35s ease;}
+.choice-btn.neutral{border-color:rgba(255,152,0,.4)!important;background:rgba(255,152,0,.08)!important;color:#ffd600!important;}
+.choice-btn.disabled{pointer-events:none;}
+.consequence-box{margin-top:12px;padding:12px 14px;border-radius:12px;font-size:clamp(11px,2.8vw,13px);line-height:1.6;animation:fadeIn .4s ease;}
+.consequence-box.good-con{background:rgba(0,200,83,.08);border:1px solid rgba(0,200,83,.3);color:#00e676;}
+.consequence-box.bad-con{background:rgba(255,45,85,.08);border:1px solid rgba(255,45,85,.3);color:#ff6b8a;}
+.consequence-box.neutral-con{background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.3);color:#ffd600;}
+.consequence-box strong{color:inherit;}
+
+/* ── MODO 5 MEMÓRIA ── */
+.memory-grid{display:grid;gap:8px;margin-top:4px;}
+.mem-card{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.10);border-radius:12px;
+  min-height:70px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-family:'Boogaloo',cursive;font-size:clamp(11px,3vw,14px);padding:8px;text-align:center;line-height:1.4;
+  transition:all .25s;touch-action:manipulation;position:relative;perspective:600px;}
+.mem-card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .45s;}
+.mem-card.flipped .mem-card-inner,.mem-card.matched .mem-card-inner{transform:rotateY(180deg);}
+.mem-front,.mem-back{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  border-radius:10px;backface-visibility:hidden;padding:8px;text-align:center;}
+.mem-front{background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(0,100,180,.2));color:rgba(0,229,255,.8);font-size:28px;}
+.mem-back{background:rgba(255,255,255,.04);transform:rotateY(180deg);color:rgba(255,255,255,.9);font-size:clamp(10px,2.8vw,13px);line-height:1.3;font-weight:700;}
+/* Cores únicas por par — aplicadas via JS com data-pair-color */
+.mem-card.matched{animation:cardPop .4s ease;}
+.mem-card.wrong-flash{animation:cardShake .35s ease;}
+.mem-stats{display:flex;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+.mem-stat{font-family:'Boogaloo',cursive;font-size:13px;color:rgba(0,229,255,.7);padding:4px 10px;
+  background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.18);border-radius:20px;}
+.mem-legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;}
+.mem-legend-item{font-family:'Boogaloo',cursive;font-size:11px;padding:3px 10px;border-radius:20px;border:1.5px solid;opacity:.7;}
+
+/* ── MODO 6 SNAP ── */
+.snap-card-area{display:flex;align-items:center;justify-content:center;min-height:180px;margin-bottom:16px;}
+.snap-card{width:min(280px,90vw);background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.12);
+  border-radius:20px;padding:24px 20px;text-align:center;position:relative;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);}
+.snap-card.entering{animation:snapIn .4s cubic-bezier(.34,1.56,.64,1);}
+.snap-card.snap-wrong-shake{animation:snapShake .4s ease;}
+@keyframes snapShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-10px);}40%{transform:translateX(10px);}60%{transform:translateX(-7px);}80%{transform:translateX(7px);}}
+.snap-card.snap-safe{border-color:rgba(0,200,83,.5);background:rgba(0,200,83,.06);}
+.snap-card.snap-danger{border-color:rgba(255,45,85,.5);background:rgba(255,45,85,.06);}
+.snap-icon-big{font-size:48px;margin-bottom:10px;display:block;}
+.snap-text{font-family:'Boogaloo',cursive;font-size:clamp(14px,4vw,18px);color:rgba(255,255,255,.9);line-height:1.4;}
+.snap-btns{display:flex;gap:14px;justify-content:center;margin-bottom:12px;}
+.snap-btn{font-family:'Boogaloo',cursive;font-size:clamp(16px,5vw,22px);padding:14px 28px;border-radius:50px;
+  cursor:pointer;border:2px solid;transition:all .15s;touch-action:manipulation;font-weight:900;}
+.snap-btn.snap-safe-btn{border-color:rgba(0,200,83,.4);background:rgba(0,200,83,.10);color:#00e676;}
+.snap-btn.snap-safe-btn:hover{background:rgba(0,200,83,.22);transform:scale(1.05);}
+.snap-btn.snap-danger-btn{border-color:rgba(255,45,85,.4);background:rgba(255,45,85,.10);color:#ff6b8a;}
+.snap-btn.snap-danger-btn:hover{background:rgba(255,45,85,.22);transform:scale(1.05);}
+.snap-btn:active{transform:scale(.94)!important;}
+.snap-feedback{min-height:44px;font-family:'Boogaloo',cursive;font-size:clamp(14px,4vw,18px);text-align:center;transition:all .3s;}
+.snap-timer-bar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:10px;}
+.snap-timer-fill{height:100%;border-radius:99px;transition:width linear;background:linear-gradient(90deg,#00e5ff,#00c853);}
+.snap-timer-fill.urgent{background:linear-gradient(90deg,#ff9800,#ff2d55);}
+.snap-score-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:6px;}
+.snap-badge{font-family:'Boogaloo',cursive;font-size:13px;padding:5px 12px;border-radius:20px;}
+.snap-badge.streak{background:rgba(255,215,0,.10);border:1px solid rgba(255,215,0,.3);color:#ffd600;}
+.snap-badge.lives{background:rgba(255,45,85,.10);border:1px solid rgba(255,45,85,.3);color:#ff6b8a;}
+.snap-badge.total{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.2);color:#00e5ff;}
+
+/* ── MODAL ── */
+.movl{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;}
+.mbg{position:absolute;inset:0;background:rgba(1,2,12,.94);backdrop-filter:blur(16px);}
+.mbg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(0,229,255,.07),transparent 65%);}
+.mcard{position:relative;z-index:1;background:linear-gradient(160deg,rgba(10,14,38,.99),rgba(5,7,22,.99));
+  border:1.5px solid rgba(0,229,255,.28);border-radius:28px;padding:clamp(18px,5vw,32px) clamp(18px,6vw,38px);
+  text-align:center;width:min(520px,100%);max-height:92vh;overflow-y:auto;
+  box-shadow:0 0 60px rgba(0,229,255,.10),0 28px 80px rgba(0,0,0,.75);
+  animation:mCardIn .35s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes mCardIn{from{transform:scale(.88) translateY(16px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.mcard::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.6),transparent);}
+.mcard h2{font-family:'Boogaloo',cursive;color:var(--gold);font-size:clamp(20px,6vw,32px);margin:0 0 4px;text-shadow:0 0 28px rgba(0,229,255,.55);}
+.mcard .m-subtitle{font-family:'Boogaloo',cursive;font-size:clamp(10px,2.5vw,13px);color:rgba(0,229,255,.55);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.mcard p{color:rgba(255,255,255,.52);font-size:clamp(11px,3vw,14px);line-height:1.7;margin-bottom:12px;}
+.m-vb-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;}
+.m-vb-avatar{width:clamp(48px,12vw,64px);flex-shrink:0;filter:drop-shadow(0 4px 14px rgba(0,229,255,.45));animation:vbf 3s ease-in-out infinite;}
+@keyframes vbf{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+.m-vb-bubble{background:linear-gradient(145deg,rgba(4,8,28,.96),rgba(8,12,36,.94));border:1.5px solid rgba(0,229,255,.38);
+  border-radius:16px;padding:10px 14px;font-family:'Boogaloo',cursive;color:#00e5ff;font-size:clamp(11px,3vw,13px);max-width:200px;line-height:1.5;position:relative;}
+.m-vb-bubble::before{content:'';position:absolute;left:-10px;top:14px;border:7px solid transparent;border-right-color:rgba(0,229,255,.38);}
+.m-vb-bubble::after{content:'';position:absolute;left:-7px;top:15px;border:6px solid transparent;border-right-color:rgba(6,10,30,.96);}
+.m-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.2),transparent);margin:12px 0;}
+.mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+@media(max-width:400px){.mode-cards{grid-template-columns:1fr;}}
+.mode-card{background:rgba(255,255,255,.04);border:2px solid rgba(255,255,255,.10);border-radius:16px;padding:12px;cursor:pointer;text-align:left;transition:all .22s;touch-action:manipulation;}
+.mode-card:hover{border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.06);}
+.mode-card.sel{border-color:var(--gold);background:rgba(0,229,255,.08);box-shadow:0 0 16px rgba(0,229,255,.12);}
+.mode-card .mc-icon{font-size:24px;margin-bottom:4px;}
+.mode-card .mc-title{font-family:'Boogaloo',cursive;color:var(--gold);font-size:clamp(12px,3.2vw,15px);}
+.mode-card .mc-cat{font-family:'Boogaloo',cursive;font-size:10px;color:rgba(0,229,255,.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.mode-card .mc-desc{color:rgba(255,255,255,.4);font-size:clamp(9px,2.3vw,11px);margin-top:3px;line-height:1.35;}
+.bplay{font-family:'Boogaloo',cursive;background:linear-gradient(135deg,#005f8c,#0094c8,#00b4d8);
+  border:none;color:#fff;font-size:clamp(15px,4.5vw,20px);padding:12px 40px;border-radius:50px;cursor:pointer;
+  box-shadow:0 8px 32px rgba(0,180,216,.40);margin-top:10px;transition:transform .12s;touch-action:manipulation;}
+.bplay:hover{transform:translateY(-2px);}
+.bplay:active{transform:scale(.96);}
+.bsec{font-family:'Boogaloo',cursive;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.55);font-size:clamp(11px,3vw,14px);padding:9px 22px;border-radius:50px;
+  cursor:pointer;margin-top:8px;display:inline-block;touch-action:manipulation;transition:all .15s;}
+.bsec:hover{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.8);}
+.mscore-wrap{background:rgba(0,229,255,.07);border:1px solid rgba(0,229,255,.18);border-radius:18px;padding:12px 24px;margin:8px auto 10px;display:inline-block;min-width:150px;}
+.mscore{font-family:'Boogaloo',cursive;font-size:clamp(38px,11vw,58px);color:var(--gold);text-shadow:0 0 34px rgba(0,229,255,.7);line-height:1;}
+.mscore-label{font-family:'Boogaloo',cursive;font-size:clamp(10px,2.5vw,12px);color:rgba(0,229,255,.5);letter-spacing:1.5px;text-transform:uppercase;}
+.stars-row{display:flex;gap:6px;justify-content:center;margin:10px 0 4px;}
+.star{font-size:clamp(26px,8vw,40px);opacity:.2;filter:grayscale(1);transition:all .4s;}
+.star.earned{opacity:1;filter:grayscale(0);animation:starPop .5s ease backwards;}
+.star:nth-child(2).earned{animation-delay:.15s;}.star:nth-child(3).earned{animation-delay:.3s;}
+@keyframes starPop{0%{transform:scale(0) rotate(-30deg);opacity:0;}60%{transform:scale(1.3) rotate(5deg);}100%{transform:scale(1) rotate(0);opacity:1;}}
+.credit{color:rgba(255,255,255,.15);font-size:10px;margin-top:12px;font-family:'Boogaloo',cursive;}
+
+/* ── CRACHÁS ── */
+.badges-wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;}
+.badge-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 12px;border-radius:14px;border:2px solid;min-width:80px;animation:badgePop .5s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes badgePop{0%{transform:scale(0) rotate(-15deg);opacity:0;}100%{transform:scale(1) rotate(0);opacity:1;}}
+.badge-item.gold{background:rgba(255,215,0,.12);border-color:rgba(255,215,0,.6);color:#ffd600;}
+.badge-item.cyan{background:rgba(0,229,255,.10);border-color:rgba(0,229,255,.5);color:#00e5ff;}
+.badge-item.green{background:rgba(0,200,83,.10);border-color:rgba(0,200,83,.5);color:#00e676;}
+.badge-item.purple{background:rgba(124,58,237,.15);border-color:rgba(167,139,250,.5);color:#c4b5fd;}
+.badge-item.red{background:rgba(255,45,85,.10);border-color:rgba(255,45,85,.5);color:#ff9aaa;}
+.badge-icon{font-size:26px;}
+.badge-name{font-family:'Boogaloo',cursive;font-size:11px;text-align:center;line-height:1.2;}
+/* ── FEEDBACK MELHORIA ── */
+.end-feedback-box{margin:8px 0;padding:10px 14px;background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.3);border-radius:12px;font-family:'Boogaloo',cursive;font-size:13px;color:#ffd080;text-align:left;}
+#confettiCanvas{position:fixed;inset:0;z-index:60;pointer-events:none;}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:rgba(10,14,38,.97);border:1.5px solid rgba(0,229,255,.4);border-radius:14px;
+  padding:10px 20px;font-family:'Boogaloo',cursive;font-size:14px;color:#00e5ff;z-index:70;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;white-space:nowrap;pointer-events:none;}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+@keyframes waveVB{0%{transform:rotate(0);}25%{transform:rotate(-18deg);}50%{transform:rotate(0);}75%{transform:rotate(-18deg);}100%{transform:rotate(0);}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="htitle">🛡️ VanBerto's — Internet Segura</span>
+    <div class="hinfo">
+      <span id="scoreDisplay" aria-live="polite" aria-label="Pontuação">⭐ 0</span>
+      <span id="timer" aria-live="off" aria-label="Tempo decorrido">00:00</span>
+      <button class="hbtn" id="btnSnd" aria-label="Ativar/desativar som" onclick="sndOn=!sndOn;this.textContent=sndOn?'🔊':'🔇'">🔊</button>
+      <button class="hbtn" id="btnPause" aria-label="Pausa" onclick="togglePause()" style="display:none;">⏸</button>
+      <button class="hbtn" aria-label="Ir para o menu inicial" onclick="showStart()">🏠</button>
+    </div>
+  </header>
+  <canvas id="confettiCanvas"></canvas>
+  <div id="toast"></div>
+
+  <!-- VANBERTO -->
+  <div id="vbCompanion" style="display:none;">
+    <div id="vbChar" style="width:58px;flex-shrink:0;animation:vbIdle 3s ease-in-out infinite;filter:drop-shadow(0 3px 12px rgba(0,229,255,.35));transition:transform .3s;">
+      <svg viewBox="0 0 80 90" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="vbgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f7ff"/><stop offset="100%" stop-color="#b3e8fc"/></linearGradient>
+          <linearGradient id="vvgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#00b8d9"/></linearGradient>
+        </defs>
+        <circle cx="40" cy="42" r="34" fill="rgba(0,229,255,.10)"/>
+        <rect x="18" y="32" width="44" height="30" rx="13" fill="url(#vbgC)"/>
+        <circle cx="40" cy="48" r="7" fill="#78909c"/>
+        <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#vbgC)"/>
+        <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#vvgC)"/>
+        <rect x="26" y="15" width="28" height="16" rx="8" fill="#e0f7ff" opacity="0.9" style="transform-origin:40px 23px;animation:vbBlink 5s ease-in-out infinite;"/>
+        <circle cx="33" cy="23" r="2.5" fill="#0f172a"/><circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+        <path d="M33,28 Q40,34 47,28" stroke="#0f172a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <line x1="40" y1="10" x2="40" y2="4" stroke="#00e5ff" stroke-width="2"/><circle cx="40" cy="3" r="2.5" fill="#00e5ff"/>
+        <rect x="11" y="35" width="7" height="20" rx="3.5" fill="#cfd8dc"/>
+        <rect id="vbWaveArm" x="62" y="35" width="7" height="20" rx="3.5" fill="#cfd8dc" style="transform-origin:65.5px 35px;"/>
+        <rect x="22" y="60" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="60" width="12" height="8" rx="3" fill="#1f2937"/>
+        <g id="vbStars" style="opacity:0;transition:opacity .3s;">
+          <text x="2" y="14" font-size="10" fill="#00e5ff">⭐</text><text x="67" y="10" font-size="8" fill="#00e5ff">✨</text>
+          <text x="8" y="72" font-size="9" fill="#00e5ff">✨</text><text x="63" y="70" font-size="10" fill="#00e5ff">⭐</text>
+        </g>
+      </svg>
+    </div>
+    <div id="vbBubble"><span id="vbBubbleText">Vamos lá! 🤩</span></div>
+  </div>
+
+  <div class="prog-wrap" id="progWrap" style="display:none;">
+    <div class="prog-bar-bg"><div class="prog-bar-fill" id="progFill"></div></div>
+    <div class="prog-label" id="progLabel"></div>
+  </div>
+
+  <div id="gameArea" aria-live="polite" style="width:100%;max-width:700px;display:none;position:relative;"></div>
+  <!-- Pause overlay -->
+  <div id="pauseOverlay" style="display:none;position:fixed;inset:0;z-index:40;background:rgba(5,9,26,.92);backdrop-filter:blur(10px);align-items:center;justify-content:center;flex-direction:column;gap:16px;">
+    <div style="font-family:'Boogaloo',cursive;font-size:clamp(28px,7vw,42px);color:#00e5ff;text-shadow:0 0 20px rgba(0,229,255,.5);">⏸ Pausa</div>
+    <button class="next-btn" onclick="togglePause()">▶️ Continuar</button>
+    <button class="next-btn" style="background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(255,255,255,.15);" onclick="showStart()">🏠 Menu</button>
+  </div>
+  <div id="kbHint" style="display:none;font-family:'Boogaloo',cursive;font-size:11px;color:rgba(0,229,255,.35);text-align:center;margin-top:4px;letter-spacing:.5px;">
+    ⌨️ <kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;">1</kbd>–<kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;">4</kbd> responder &nbsp;·&nbsp; <kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;">P</kbd> / <kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;">Esc</kbd> pausa &nbsp;·&nbsp; <kbd style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:4px;padding:1px 5px;">M</kbd> som
+  </div>
+</div>
+
+<!-- MODAL INÍCIO -->
+<div class="movl" id="startMod">
+  <div class="mbg"></div>
+  <div class="mcard">
+    <div class="m-vb-row">
+      <div class="m-vb-avatar">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="vbgS" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f7ff"/><stop offset="100%" stop-color="#b3e8fc"/></linearGradient><linearGradient id="vvgS" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#00b8d9"/></linearGradient></defs>
+          <circle cx="40" cy="40" r="34" fill="rgba(0,229,255,.10)"/>
+          <rect x="18" y="28" width="44" height="30" rx="13" fill="url(#vbgS)"/>
+          <circle cx="40" cy="44" r="7" fill="#78909c"/>
+          <rect x="22" y="8" width="36" height="26" rx="13" fill="url(#vbgS)"/>
+          <rect x="26" y="13" width="28" height="16" rx="8" fill="url(#vvgS)"/>
+          <rect x="26" y="13" width="28" height="16" rx="8" fill="#e0f7ff" opacity="0.9" style="transform-origin:40px 21px;animation:vbBlink 5s ease-in-out infinite;"/>
+          <circle cx="33" cy="21" r="2.5" fill="#0f172a"/><circle cx="47" cy="21" r="2.5" fill="#0f172a"/>
+          <path d="M33,26 Q40,32 47,26" stroke="#0f172a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <line x1="40" y1="8" x2="40" y2="2" stroke="#00e5ff" stroke-width="2"/><circle cx="40" cy="1" r="2.5" fill="#00e5ff"/>
+          <rect x="11" y="33" width="7" height="20" rx="3.5" fill="#cfd8dc"/>
+          <rect x="62" y="33" width="7" height="20" rx="3.5" fill="#cfd8dc" style="transform-origin:65.5px 33px;animation:waveVB 1.5s ease-in-out infinite;"/>
+          <rect x="22" y="56" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="56" width="12" height="8" rx="3" fill="#1f2937"/>
+        </svg>
+      </div>
+      <div class="m-vb-bubble">Olá! Sou o VanBerto's!<br>Escolhe o teu jogo de<br><strong>Internet Segura!</strong> 🛡️</div>
+    </div>
+    <h2>🧩 Jogos Digitais</h2>
+    <div class="m-subtitle">6 Modos · Segurança Online</div>
+    <div class="m-divider"></div>
+    <div style="font-family:'Boogaloo',cursive;font-size:11px;color:rgba(0,229,255,.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🧩 Puzzles / Raciocínio</div>
+    <div class="mode-cards">
+      <div class="mode-card sel" id="mc1" onclick="selectMode(1)">
+        <div class="mc-icon">🕵️</div>
+        <div class="mc-title">Caça ao Intruso</div>
+        <div class="mc-desc">Identifica comportamentos perigosos vs. seguros!</div>
+      </div>
+      <div class="mode-card" id="mc2" onclick="selectMode(2)">
+        <div class="mc-icon">🔐</div>
+        <div class="mc-title">Ordena a Senha</div>
+        <div class="mc-desc">Transforma senhas fracas em senhas fortes!</div>
+      </div>
+    </div>
+    <div style="font-family:'Boogaloo',cursive;font-size:11px;color:rgba(0,229,255,.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🎭 Simulação / Decisão</div>
+    <div class="mode-cards">
+      <div class="mode-card" id="mc3" onclick="selectMode(3)">
+        <div class="mc-icon">📧</div>
+        <div class="mc-title">Phishing ou Legítimo?</div>
+        <div class="mc-desc">Analisa emails e decide se são reais ou falsos!</div>
+      </div>
+      <div class="mode-card" id="mc4" onclick="selectMode(4)">
+        <div class="mc-icon">🎭</div>
+        <div class="mc-title">Escolhas Digitais</div>
+        <div class="mc-desc">Situações reais — escolhe o caminho certo!</div>
+      </div>
+    </div>
+    <div style="font-family:'Boogaloo',cursive;font-size:11px;color:rgba(0,229,255,.45);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🃏 Cartas / Memória</div>
+    <div class="mode-cards">
+      <div class="mode-card" id="mc5" onclick="selectMode(5)">
+        <div class="mc-icon">🧠</div>
+        <div class="mc-title">Memória de Ameaças</div>
+        <div class="mc-desc">Faz pares de ameaças com as suas definições!</div>
+      </div>
+      <div class="mode-card" id="mc6" onclick="selectMode(6)">
+        <div class="mc-icon">⚡</div>
+        <div class="mc-title">Snap! Seguro/Perigoso</div>
+        <div class="mc-desc">Reage rápido — é seguro ou perigoso?</div>
+      </div>
+    </div>
+    <button class="bplay" onclick="startGame()">🚀 Jogar!</button>
+    <p class="credit">© Professora Vanda Várzea</p>
+  </div>
+</div>
+
+<!-- MODAL FIM -->
+<div class="movl" id="endMod" style="display:none;">
+  <div class="mbg"></div>
+  <div class="mcard">
+    <div class="m-vb-row">
+      <div class="m-vb-avatar" style="animation:vbd .85s ease infinite;">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="vbgE" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f7ff"/><stop offset="100%" stop-color="#b3e8fc"/></linearGradient><linearGradient id="vvgE" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#00b8d9"/></linearGradient></defs>
+          <circle cx="40" cy="40" r="34" fill="rgba(0,229,255,.10)"/>
+          <rect x="18" y="28" width="44" height="30" rx="13" fill="url(#vbgE)"/>
+          <circle cx="40" cy="44" r="7" fill="#78909c"/>
+          <rect x="22" y="8" width="36" height="26" rx="13" fill="url(#vbgE)"/>
+          <rect x="26" y="13" width="28" height="16" rx="8" fill="url(#vvgE)"/>
+          <rect x="26" y="13" width="28" height="16" rx="8" fill="#e0f7ff" opacity="0.9" style="transform-origin:40px 21px;animation:vbBlink 5s ease-in-out infinite;"/>
+          <circle cx="33" cy="21" r="2.5" fill="#0f172a"/><circle cx="47" cy="21" r="2.5" fill="#0f172a"/>
+          <path d="M33,26 Q40,32 47,26" stroke="#0f172a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <line x1="40" y1="8" x2="40" y2="2" stroke="#00e5ff" stroke-width="2"/><circle cx="40" cy="1" r="2.5" fill="#00e5ff"/>
+          <rect x="11" y="33" width="7" height="20" rx="3.5" fill="#cfd8dc"/>
+          <rect x="62" y="33" width="7" height="20" rx="3.5" fill="#cfd8dc" style="transform-origin:65.5px 33px;animation:waveVB 1.5s ease-in-out infinite;"/>
+          <rect x="22" y="56" width="12" height="8" rx="3" fill="#1f2937"/><rect x="46" y="56" width="12" height="8" rx="3" fill="#1f2937"/>
+        </svg>
+      </div>
+      <div class="m-vb-bubble" id="endVbMsg">Parabéns! 🎉</div>
+    </div>
+    <h2 id="endTitle">Parabéns!</h2>
+    <div class="stars-row"><span class="star" id="star1">⭐</span><span class="star" id="star2">⭐</span><span class="star" id="star3">⭐</span></div>
+    <div class="m-divider"></div>
+    <div class="mscore-wrap">
+      <div class="mscore" id="endScore">0</div>
+      <div class="mscore-label" id="endMaxScore" style="color:rgba(0,229,255,.45);font-size:11px;"></div>
+      <div class="mscore-label">⭐ pontuação</div>
+    </div>
+    <div id="endRecord" style="font-family:'Boogaloo',cursive;font-size:13px;margin-bottom:6px;min-height:18px;"></div>
+    <div id="endFeedback"></div>
+    <div id="endBadges"></div>
+    <p id="endTxt" style="margin-bottom:6px;"></p>
+    <div id="endCaderno"></div>
+    <button class="bplay" onclick="startGame()">🔄 Jogar outra vez</button>
+    <br><button class="bsec" onclick="showStart()">🏠 Início</button>
+    <p class="credit">© Professora Vanda Várzea</p>
+  </div>
+</div>
+
+<script>
+// ═══════════════ DADOS MODO 1 — CAÇA AO INTRUSO ═══════════════
+// mode: 'findDanger'(1 perigoso), 'findSafe'(1 seguro), 'findAllDanger'(2 perigosos — seleciona os 2)
+const CACA_ROUNDS=[
+  {mode:'findDanger',question:"Qual destes comportamentos é PERIGOSO?",intro:"Atenção! Um destes comportamentos coloca a tua segurança em risco! 🕵️",
+   items:[{text:"Usar uma senha diferente para cada conta",icon:"🔑",safe:true},{text:"Clicar em links de emails desconhecidos",icon:"📧",safe:false},{text:"Ativar a autenticação em dois passos",icon:"🔐",safe:true},{text:"Atualizar regularmente as apps",icon:"🔄",safe:true}],
+   explanation:"Nunca cliques em links de emails de remetentes desconhecidos — pode ser um ataque de <strong>phishing</strong> para roubar as tuas credenciais!"},
+  {mode:'findDanger',question:"Qual destes comportamentos é PERIGOSO?",intro:"Há um intruso aqui! Consegues identificá-lo? 🔍",
+   items:[{text:"Usar o Wi-Fi público para aceder ao banco",icon:"🏦",safe:false},{text:"Fazer logout em computadores partilhados",icon:"🚪",safe:true},{text:"Usar antivírus e mantê-lo atualizado",icon:"🛡️",safe:true},{text:"Fazer backup dos dados regularmente",icon:"💾",safe:true}],
+   explanation:"Redes Wi-Fi públicas não são seguras! Nunca acedas ao banco sem uma <strong>VPN</strong> ou rede de confiança."},
+  {mode:'findDanger',question:"Qual destes comportamentos é PERIGOSO?",intro:"Cuidado! Um especialista digital sabe reconhecer o perigo! 💡",
+   items:[{text:"Partilhar a tua senha com o melhor amigo",icon:"🤝",safe:false},{text:"Criar senhas com letras, números e símbolos",icon:"🔡",safe:true},{text:"Verificar se o site tem HTTPS",icon:"🔒",safe:true},{text:"Ler as permissões antes de instalar apps",icon:"📋",safe:true}],
+   explanation:"As senhas são <strong>pessoais e intransmissíveis</strong>! Mesmo com alguém de confiança — nunca partilhes. Usa um gestor de senhas!"},
+  {mode:'findSafe',question:"Qual destes comportamentos é SEGURO?",intro:"Desta vez procura o comportamento SEGURO! 🔄",
+   items:[{text:"Instalar apps de lojas não oficiais",icon:"📦",safe:false},{text:"Usar a mesma senha em todos os sites",icon:"🔁",safe:false},{text:"Verificar o remetente antes de abrir um email",icon:"📨",safe:true},{text:"Aceitar pedidos de amizade de desconhecidos",icon:"👤",safe:false}],
+   explanation:"Verificar o remetente é essencial! Muitos ataques de <strong>phishing</strong> usam endereços que imitam empresas conhecidas."},
+  {mode:'findAllDanger',question:"Quais são os 2 comportamentos PERIGOSOS? Seleciona ambos!",intro:"🚨 Desafio! Há DOIS perigos escondidos aqui!",
+   items:[{text:"Descarregar filmes de sites piratas",icon:"🏴‍☠️",safe:false},{text:"Verificar autenticidade de emails",icon:"✅",safe:true},{text:"Publicar o endereço de casa nas redes sociais",icon:"🏠",safe:false},{text:"Usar um gestor de senhas seguro",icon:"🗝️",safe:true}],
+   explanation:"Sites piratas instalam <strong>malware</strong> e publicar a morada expõe a tua <strong>privacidade</strong>. Dois perigos reais no dia a dia digital!"},
+  {mode:'findDanger',question:"Qual destes comportamentos é PERIGOSO?",intro:"Quase lá! Mais um intruso para apanhar! 🏁",
+   items:[{text:"Publicar o endereço de casa nas redes sociais",icon:"🏠",safe:false},{text:"Ajustar as definições de privacidade",icon:"⚙️",safe:true},{text:"Desligar Bluetooth quando não é usado",icon:"📶",safe:true},{text:"Denunciar conteúdo suspeito",icon:"🚩",safe:true}],
+   explanation:"Publicar dados pessoais como a morada pode ser muito perigoso! Protege a tua <strong>privacidade digital</strong>."},
+  {mode:'findAllDanger',question:"Quais são os 2 comportamentos PERIGOSOS? Seleciona ambos!",intro:"🚨 Dois intrusos para encontrar! Mantém os olhos abertos! 👀",
+   items:[{text:"Usar autenticação em dois fatores",icon:"🔐",safe:true},{text:"Responder a emails de desconhecidos com dados pessoais",icon:"📤",safe:false},{text:"Aceitar pedidos de amizade de desconhecidos",icon:"👤",safe:false},{text:"Fazer backup semanal dos dados importantes",icon:"💾",safe:true}],
+   explanation:"Responder com dados pessoais facilita o <strong>phishing</strong>, e aceitar desconhecidos nas redes expõe a tua vida privada a possíveis predadores online."},
+  {mode:'findSafe',question:"Qual destes comportamentos é SEGURO?",intro:"Encontra a escolha certa entre as opções! 🛡️",
+   items:[{text:"Usar '123456' como senha porque é fácil de lembrar",icon:"🔢",safe:false},{text:"Clicar em 'Ganhou um prémio!' num pop-up",icon:"🎁",safe:false},{text:"Ativar atualizações automáticas do sistema",icon:"🔄",safe:true},{text:"Partilhar a localização em tempo real com todos",icon:"📍",safe:false}],
+   explanation:"Manter o sistema atualizado fecha vulnerabilidades conhecidas — é uma das formas mais simples e eficazes de te protegeres de <strong>ciberataques</strong>."},
+  {mode:'findDanger',question:"Qual destes comportamentos é PERIGOSO?",intro:"Novo desafio! O perigo pode estar onde menos esperas! 🔎",
+   items:[{text:"Usar VPN numa rede pública",icon:"🔐",safe:true},{text:"Clicar num link encurtado recebido por SMS",icon:"📱",safe:false},{text:"Rever as permissões de apps instaladas",icon:"📋",safe:true},{text:"Usar password manager",icon:"🗝️",safe:true}],
+   explanation:"Links encurtados escondem o URL real — podem levar a sites de <strong>phishing</strong> ou malware. Nunca cliques em links suspeitos por SMS!"},
+  {mode:'findSafe',question:"Qual destes comportamentos é SEGURO?",intro:"Identifica a boa prática digital! 🌐",
+   items:[{text:"Usar o mesmo PIN do cartão como senha do email",icon:"💳",safe:false},{text:"Ligar o Bluetooth em locais públicos desnecessariamente",icon:"📶",safe:false},{text:"Sair da conta após usar um computador partilhado",icon:"🚪",safe:true},{text:"Responder a chamadas de 'suporte técnico' não solicitadas",icon:"📞",safe:false}],
+   explanation:"Fazer logout em equipamentos partilhados evita que outros acedam às tuas contas — uma regra simples mas muito importante!"},
+  {mode:'findAllDanger',question:"Quais são os 2 comportamentos PERIGOSOS? Seleciona ambos!",intro:"🚨 Expert mode! Dois perigos à espreita! 🕵️",
+   items:[{text:"Ativar autenticação biométrica no telemóvel",icon:"👆",safe:true},{text:"Carregar o telemóvel numa porta USB pública",icon:"🔌",safe:false},{text:"Usar a rede Wi-Fi de um desconhecido",icon:"📡",safe:false},{text:"Verificar o HTTPS antes de introduzir dados",icon:"🔒",safe:true}],
+   explanation:"Portas USB públicas podem ter <strong>juice jacking</strong> (roubo de dados via USB) e redes Wi-Fi desconhecidas podem ser armadilhas. Usa sempre os teus próprios cabos e redes!"},
+  {mode:'findDanger',question:"Qual destes comportamentos é PERIGOSO?",intro:"Mais um! Mantém o foco de detetive! 🔍",
+   items:[{text:"Configurar respostas automáticas de férias sem revelar datas",icon:"✈️",safe:true},{text:"Publicar fotos com localização GPS ativa",icon:"📸",safe:false},{text:"Usar email diferente para subscrições e serviços importantes",icon:"📧",safe:true},{text:"Verificar aplicações com permissões de microfone e câmara",icon:"🎤",safe:true}],
+   explanation:"Fotos com <strong>geolocalização</strong> ativa revelam onde estás e quando não estás em casa — um risco sério para a tua privacidade e segurança física!"},
+];
+
+// ═══════════════ DADOS MODO 2 — ORDENA A SENHA ═══════════════
+const SENHA_CHALLENGES=[
+  {base:"gato",hint:"O nome do teu animal de estimação é fácil de adivinhar! 😬",
+   actions:[
+     {id:'m1',label:'Adicionar Maiúscula',icon:'🔠',desc:'Torna a 1ª letra maiúscula',why:'Misturar maiúsculas e minúsculas aumenta exponencialmente as combinações possíveis!',apply:s=>s.charAt(0).toUpperCase()+s.slice(1)},
+     {id:'n1',label:'Adicionar Número',icon:'🔢',desc:'Adiciona "42" no final',why:'Números alargam o conjunto de caracteres — um hacker tem muito mais combinações para tentar!',apply:s=>s+'42'},
+     {id:'s1',label:'Adicionar Símbolo',icon:'💥',desc:'Adiciona "!" no final',why:'Símbolos especiais são os mais difíceis de adivinhar — a maioria dos ataques nem os tenta todos!',apply:s=>s+'!'},
+     {id:'l1',label:'Código Leet',icon:'🤖',desc:'"a"→"4", "e"→"3"',why:'Substituir letras por números engana dicionários de ataques que usam palavras reais!',apply:s=>s.replace(/a/gi,'4').replace(/e/gi,'3')},
+     {id:'d1',label:'Dobrar Senha',icon:'🔁',desc:'Repete com "@"',why:'Duplicar e separar com símbolo aumenta o comprimento — o fator mais importante de uma senha forte!',apply:s=>{const b=s.replace(/[^a-zA-Z]/g,'').slice(0,4);return b+'@'+b.toUpperCase();}},
+   ]},
+  {base:"12345",hint:"Uma sequência de números é a senha mais fraca do mundo! 🤦",
+   actions:[
+     {id:'p2',label:'Prefixo Especial',icon:'⬅️',desc:'Adiciona "Vb#" no início',why:'Começar com símbolos e letras maiúsculas quebra padrões que os hackers testam primeiro!',apply:s=>'Vb#'+s},
+     {id:'s2',label:'Sufixo Seguro',icon:'➡️',desc:'Adiciona "!Z" no final',why:'Terminar com símbolo + maiúscula é um padrão raro — dificulta muito os ataques de força bruta!',apply:s=>s+'!Z'},
+     {id:'i2',label:'Inverter+Misturar',icon:'🔀',desc:'Inverte e adiciona "*Ab"',why:'Inverter sequências comuns torna-as irreconhecíveis para dicionários de senhas roubadas!',apply:s=>s.split('').reverse().join('')+'*Ab'},
+     {id:'x2',label:'Símbolos no Meio',icon:'💎',desc:'Insere "#$" no meio',why:'Inserir símbolos no meio (não apenas no fim) confunde ainda mais os algoritmos de quebra!',apply:s=>s.slice(0,3)+'#$'+s.slice(3)},
+     {id:'k2',label:'Intercalar Letras',icon:'🔤',desc:'Intercala com "xK"',why:'Intercalar letras numa sequência numérica mistura categorias — isso multiplica as tentativas necessárias!',apply:s=>s.split('').map((c,i)=>i%2===0?c:'x'+c).join('')+'!'},
+   ]},
+  {base:"portugal",hint:"Palavras do dicionário são fáceis com ataques de força bruta! 💻",
+   actions:[
+     {id:'l3',label:'Código Leet',icon:'🤖',desc:'"o"→"0", "a"→"@"',why:'Substituições leet tornam a palavra irreconhecível para dicionários — o ataque mais comum em senhas simples!',apply:s=>s.replace(/o/gi,'0').replace(/a/gi,'@')},
+     {id:'c3',label:'CamelCase',icon:'🐫',desc:'Alterna maiúsculas',why:'Alternar maiúsculas/minúsculas multiplica por 2 o espaço de possibilidades para cada letra!',apply:s=>s.split('').map((c,i)=>i%2===0?c.toUpperCase():c.toLowerCase()).join('')},
+     {id:'n3',label:'Números Intercalados',icon:'🎲',desc:'Insere "7" a cada 3 letras',why:'Números intercalados (não só no fim!) tornam a senha imprevisível mesmo para ataques avançados!',apply:s=>{let r='';for(let i=0;i<s.length;i++){r+=s[i];if((i+1)%3===0)r+='7';}return r;}},
+     {id:'s3',label:'Símbolos Fortes',icon:'💪',desc:'Adiciona "##!" no final',why:'Dois símbolos seguidos são raros e difíceis de adivinhar — aumentam dramaticamente a segurança!',apply:s=>s+'##!'},
+     {id:'f3',label:'Enquadrar Senha',icon:'🖼️',desc:'Envolve com "{" e "}"',why:'Envolver com chavetas adiciona 2 símbolos especiais e torna o padrão completamente imprevisível!',apply:s=>'{'+s+'}'},
+   ]},
+  {base:"amor",hint:"Palavras afetivas são testadas logo nos primeiros ataques! 💔",
+   actions:[
+     {id:'m4',label:'Duplicar em Espelho',icon:'🪞',desc:'Repete ao contrário com "-"',why:'Espelhar a palavra cria um padrão único que nenhum dicionário de ataques contém!',apply:s=>s+'-'+s.split('').reverse().join('')},
+     {id:'n4',label:'Data Aleatória',icon:'📅',desc:'Adiciona "2024" no meio',why:'Adicionar um ano no meio (não no fim!) é menos previsível do que a data de nascimento!',apply:s=>s.slice(0,2)+'2024'+s.slice(2)},
+     {id:'s4',label:'Símbolos Duplos',icon:'⚡',desc:'Adiciona "€$" no início',why:'Símbolos de moeda são incomuns em senhas — os atacantes tentam-nos por último!',apply:s=>'€$'+s},
+     {id:'u4',label:'Todas Maiúsculas',icon:'🔡',desc:'Converte tudo para maiúsculas',why:'Uma letra maiúscula basta para as regras, mas todas maiúsculas combinado com outros elementos é mais forte!',apply:s=>s.toUpperCase()},
+     {id:'x4',label:'Código Secreto',icon:'🔐',desc:'Substitui vogais por números',why:'Remover vogais reconhecíveis torna a palavra completamente irreconhecível para ataques de dicionário!',apply:s=>s.replace(/a/gi,'4').replace(/o/gi,'0').replace(/e/gi,'3').replace(/i/gi,'1').replace(/u/gi,'∪')},
+   ]},
+  {base:"futebol",hint:"Palavras de desporto e hobbies são muito previsíveis! ⚽",
+   actions:[
+     {id:'l5',label:'Leet Extremo',icon:'🤖',desc:'Substitui várias letras',why:'Quanto mais substituições leet, menos reconhecível é a palavra original — cada letra conta!',apply:s=>s.replace(/f/gi,'ph').replace(/u/gi,'ü').replace(/e/gi,'3').replace(/o/gi,'0')},
+     {id:'b5',label:'Bracket Attack',icon:'🧱',desc:'Envolve cada sílaba',why:'Separar sílabas com símbolos cria uma estrutura que os algoritmos de quebra não conseguem prever!',apply:s=>'['+s.slice(0,4)+'|'+s.slice(4)+']'},
+     {id:'n5',label:'Pi no Meio',icon:'π',desc:'Insere "3.14" no meio',why:'Constantes matemáticas como Pi são muito difíceis de adivinhar e fáceis de memorizar!',apply:s=>s.slice(0,3)+'3.14'+s.slice(3)},
+     {id:'s5',label:'Sufixo Aleatório',icon:'🎯',desc:'Adiciona "!xK9" no final',why:'Um sufixo com letras, números e símbolo misturados é quase impossível de adivinhar por força bruta!',apply:s=>s+'!xK9'},
+     {id:'c5',label:'CamelCase Extremo',icon:'🐪',desc:'Alterna e duplica maiúsculas',why:'CamelCase extremo combina maiúsculas imprevisíveis com o comprimento — dois fatores de segurança em um!',apply:s=>s.split('').map((c,i)=>i%3===0?c.toUpperCase():c).join('')+'Z'},
+   ]},
+];
+
+// ═══════════════ DADOS MODO 3 — PHISHING ═══════════════
+const PHISHING_EMAILS=[
+  {isPhishing:true,
+   from:"segurança@mb-alertas-conta.net",subject:"⚠️ A sua conta foi bloqueada — ação necessária!",
+   body:`Caro Cliente,<br><br>Detetámos <span class="highlight-red">atividade suspeita</span> na sua conta. Para evitar a suspensão permanente, deverá <span class="highlight-red">verificar os seus dados</span> nas próximas 24 horas.<br><br>Clique aqui: <span class="link-fake">http://mb-seguranca-verificacao.tk/login</span><br><br>Atenciosamente,<br>Equipa de Segurança`,
+   clues:["O domínio do remetente é suspeito: 'mb-alertas-conta.net' não é o domínio oficial do Millennium BCP","O link aponta para '.tk' — um domínio gratuito que não é usado por bancos reais","Cria urgência artificial ('24 horas') para te pressionar a agir sem pensar","Os bancos NUNCA pedem dados por email"],
+   explanation:"Este é um email de <strong>phishing</strong> clássico! Imita o banco para roubar as tuas credenciais. Os bancos nunca pedem dados por email."},
+  {isPhishing:false,
+   from:"noreply@netflix.com",subject:"O teu resumo mensal — Março 2024",
+   body:`Olá!<br><br>O teu resumo de visualizações deste mês está pronto. Assististe a <span class="highlight-green">8 horas</span> de conteúdo este mês!<br><br>Os teus títulos mais vistos:<br>• Stranger Things<br>• The Crown<br><br>Visita <span class="link-fake">https://www.netflix.com/account</span> para gerir as tuas preferências.<br><br>Equipa Netflix`,
+   clues:["O remetente é '@netflix.com' — domínio oficial da Netflix","O link aponta para 'www.netflix.com' — o site legítimo","Não pede credenciais, senhas ou dados bancários","A mensagem é informativa e não cria pressão ou urgência"],
+   explanation:"Este é um email <strong>legítimo</strong>! O domínio é oficial, o link é real e não pede dados sensíveis. Mesmo assim, confirma sempre o URL antes de clicar."},
+  {isPhishing:true,
+   from:"premios@sorteio-europeu-2024.com",subject:"🎉 PARABÉNS! Ganhou €50.000 no Sorteio Europeu!",
+   body:`Prezado utilizador,<br><br>O seu email foi <span class="highlight-red">selecionado aleatoriamente</span> no Sorteio Europeu 2024 e ganhou <span class="highlight-red">€50.000!</span><br><br>Para reclamar o prémio, envie os seus dados pessoais e pague uma taxa de processamento de <span class="highlight-red">€35</span> para:<br><br>IBAN: PT50 0000 0000 0000 0000 0000 0<br><br>Clique: <span class="link-fake">http://sorteio-eu.claims/premio</span>`,
+   clues:["Ninguém ganha prémios em sorteios onde não participou","Pede o pagamento de uma 'taxa' — golpe clássico de adiantamento","O domínio '.claims' e o link são completamente suspeitos","O valor exagerado (€50.000) é uma isca para atrair vítimas"],
+   explanation:"Este é um <strong>golpe de fraude</strong> (scam)! Nunca pagas para receber um prémio real. Este tipo de esquema chama-se 'advance-fee fraud'."},
+  {isPhishing:false,
+   from:"security@google.com",subject:"Novo início de sessão na tua Conta Google",
+   body:`Olá,<br><br>Detetámos um novo início de sessão na tua Conta Google:<br><br><span class="highlight-green">Dispositivo: Chrome no Windows</span><br><span class="highlight-green">Localização: Lisboa, Portugal</span><br><span class="highlight-green">Hora: 14:32</span><br><br>Se foste tu, não precisas de fazer nada. Se não reconheces esta atividade, visita <span class="link-fake">https://myaccount.google.com/security</span> para proteger a conta.<br><br>Equipa Google`,
+   clues:["O remetente é '@google.com' — domínio oficial da Google","Não pede senha nem dados — apenas informa","O link aponta para 'myaccount.google.com' — domínio legítimo","Fornece detalhes específicos do acesso (dispositivo, local, hora)"],
+   explanation:"Email <strong>legítimo</strong> de notificação de segurança da Google! Note que o link vai para o domínio oficial. Mesmo assim, verifica sempre o URL completo."},
+  {isPhishing:true,
+   from:"suporte@paypal-verificacao-conta.pt",subject:"Conta PayPal suspensa — Verificação obrigatória",
+   body:`Prezado utilizador PayPal,<br><br>A sua conta foi <span class="highlight-red">temporariamente suspensa</span> por razões de segurança.<br><br>Para reativar, introduza os seus dados de acesso e informações do cartão em:<br><br><span class="link-fake">http://paypal-pt-verify.xyz/restore</span><br><br><span class="highlight-red">Tem 48 horas para agir ou a conta será encerrada permanentemente.</span>`,
+   clues:["O domínio 'paypal-verificacao-conta.pt' não é o PayPal real (paypal.com)","O link vai para '.xyz' — extensão suspeita muito usada em phishing","Urgência de 48 horas para te pressionar — técnica clássica de phishing","O PayPal nunca pede dados de cartão por email"],
+   explanation:"<strong>Phishing</strong> a imitar o PayPal! O domínio é falso, o link é suspeito e a urgência é artificial. Vai sempre a paypal.com diretamente, nunca por links de email."},
+  {isPhishing:false,
+   from:"no-reply@spotify.com",subject:"O teu recibo de pagamento — Março 2024",
+   body:`Olá!<br><br>Obrigado pela tua subscrição Spotify Premium.<br><br><span class="highlight-green">Data: 01/03/2024</span><br><span class="highlight-green">Valor: €9,99</span><br><span class="highlight-green">Método: Cartão terminado em 4242</span><br><br>Podes gerir a tua subscrição em <span class="link-fake">https://www.spotify.com/pt/account</span><br><br>Equipa Spotify`,
+   clues:["Remetente é '@spotify.com' — domínio oficial","Confirma um pagamento já feito — não pede novos dados","O link aponta para 'www.spotify.com' — site real","Mostra os últimos 4 dígitos do cartão, não o número completo"],
+   explanation:"Recibo <strong>legítimo</strong> do Spotify! Confirma uma transação já realizada sem pedir credenciais. Um recibo de pagamento real nunca pede que introduzas novamente os teus dados."},
+  {isPhishing:true,
+   from:"it-support@microsoft-helpdesk-pt.com",subject:"⚠️ Vírus detetado no teu PC — ação imediata necessária",
+   body:`Caro utilizador Windows,<br><br>Os nossos sistemas detetaram <span class="highlight-red">3 vírus críticos</span> no teu computador.<br><br>O teu PC será <span class="highlight-red">bloqueado em 24 horas</span> se não agires agora.<br><br>Liga para o nosso suporte técnico: <span class="highlight-red">+351 800 XXX XXX</span><br><br>Ou acede: <span class="link-fake">http://microsoft-support-fix.tk/scan</span><br><br>Microsoft Security Team`,
+   clues:["O domínio 'microsoft-helpdesk-pt.com' não é da Microsoft (microsoft.com)","A Microsoft nunca contacta utilizadores por email sobre vírus no PC","O link aponta para '.tk' — domínio gratuito suspeito","Criar pânico ('bloqueado em 24 horas') é uma técnica clássica de engenharia social"],
+   explanation:"<strong>Phishing técnico</strong> (tech support scam)! A Microsoft nunca envia emails sobre vírus. Se ligasses, pediriam acesso remoto ao teu PC e dados bancários."},
+  {isPhishing:false,
+   from:"noreply@amazon.com",subject:"O teu pedido #PT-2847561 foi enviado",
+   body:`Olá,<br><br>O teu pedido foi enviado e está a caminho!<br><br><span class="highlight-green">Pedido: #PT-2847561</span><br><span class="highlight-green">Estimativa de entrega: 3-5 dias úteis</span><br><br>Segue o teu pedido em:<br><span class="link-fake">https://www.amazon.com.pt/orders</span><br><br>Obrigado por comprares na Amazon.`,
+   clues:["Remetente é '@amazon.com' — domínio oficial","Informa sobre uma encomenda sem pedir dados","Link aponta para 'www.amazon.com.pt' — domínio real","Não cria urgência nem pede credenciais"],
+   explanation:"Email <strong>legítimo</strong> da Amazon! Confirmações de envio são automáticas e nunca pedem dados. Verifica sempre o número de pedido na tua conta Amazon se tiveres dúvidas."},
+  {isPhishing:true,
+   from:"alerta@ctt-entrega-pendente.info",subject:"📦 Pacote retido — Taxa de €2,50 em atraso",
+   body:`Prezado cliente CTT,<br><br>O teu pacote está <span class="highlight-red">retido no armazém</span> por falta de pagamento de taxa alfandegária.<br><br>Para receber o teu pacote, paga <span class="highlight-red">€2,50</span> através do link:<br><br><span class="link-fake">http://ctt-pagamento-taxa.net/pagar</span><br><br>O pacote será devolvido ao remetente em <span class="highlight-red">48 horas</span>.<br><br>CTT Expresso`,
+   clues:["O domínio 'ctt-entrega-pendente.info' não é dos CTT reais (ctt.pt)","Os CTT nunca pedem pagamentos por email com links externos","'.info' é um domínio muito usado em fraudes — os CTT usam '.pt'","A urgência de 48 horas é uma pressão artificial típica de phishing"],
+   explanation:"<strong>Fraude de entrega</strong> (parcel scam)! Muito comum em Portugal. Os CTT reais nunca pedem pagamentos por email. Vai sempre a ctt.pt diretamente para verificar encomendas."},
+  {isPhishing:false,
+   from:"security@linkedin.com",subject:"Alguém visualizou o teu perfil LinkedIn",
+   body:`Olá,<br><br>O teu perfil foi visualizado recentemente.<br><br><span class="highlight-green">5 pessoas viram o teu perfil esta semana</span><br><br>Ativa o LinkedIn Premium para ver quem te visualizou:<br><span class="link-fake">https://www.linkedin.com/premium</span><br><br>Equipa LinkedIn`,
+   clues:["Remetente é '@linkedin.com' — domínio oficial","Não pede senha nem dados pessoais","Link aponta para 'www.linkedin.com' — site real","É apenas uma notificação comercial, sem urgência ou ameaça"],
+   explanation:"Email <strong>legítimo</strong> do LinkedIn! É uma notificação de marketing normal. Nota que o link vai para linkedin.com. Mesmo assim, podes sempre aceder diretamente ao site em vez de clicar."},
+];
+
+// ═══════════════ DADOS MODO 4 — ESCOLHAS DIGITAIS ═══════════════
+const ESCOLHAS_SCENARIOS=[
+  {icon:"📱",scenario:"Recebes uma mensagem no WhatsApp do teu banco a dizer que a tua conta foi bloqueada e que precisas de clicar num link para a reativar. O que fazes?",
+   choices:[
+     {icon:"🔗",text:"Clico no link e introduzo os meus dados para resolver rapidamente",type:"bad",consequence:"❌ Caíste num golpe de phishing! O link era falso e os teus dados bancários foram roubados. O banco nunca contacta por WhatsApp a pedir credenciais!"},
+     {icon:"📞",text:"Ligo diretamente para o número oficial do banco para confirmar",type:"good",consequence:"✅ Excelente decisão! Confirmar diretamente com o banco é sempre o caminho certo. Os números estão no cartão bancário ou no site oficial."},
+     {icon:"↩️",text:"Respondo à mensagem a pedir mais informações",type:"bad",consequence:"⚠️ Ao responder, confirmas que o número está ativo e podes ser alvo de mais tentativas de fraude. Nunca respondas a mensagens suspeitas!"},
+     {icon:"🚫",text:"Ignoro e denuncio a mensagem como spam/fraude",type:"good",consequence:"✅ Muito bem! Ignorar e denunciar protege-te e ajuda a plataforma a bloquear o número fraudulento."},
+   ]},
+  {icon:"💻",scenario:"No café, usas o Wi-Fi gratuito para aceder ao teu email. Aparece uma notificação a pedir que 'aceites os termos' introduzindo o email e senha. O que fazes?",
+   choices:[
+     {icon:"✍️",text:"Introduzo o meu email e senha para ter acesso à internet",type:"bad",consequence:"❌ Nunca introduces credenciais reais numa rede pública! Pode ser um ataque 'evil twin' — um hotspot falso criado por um hacker para roubar dados."},
+     {icon:"🔒",text:"Não introduzo nada e uso os dados móveis do telemóvel",type:"good",consequence:"✅ Decisão sábia! Os dados móveis são muito mais seguros. Em caso de necessidade, usa sempre uma VPN em redes públicas."},
+     {icon:"🔑",text:"Crio uma senha temporária só para usar aqui",type:"neutral",consequence:"⚠️ Melhor, mas ainda arrisca expor o email. O ideal é usar dados móveis ou uma VPN. Nunca uses a mesma senha que usas noutros serviços."},
+     {icon:"🛡️",text:"Ativo a VPN antes de introduzir qualquer dado",type:"good",consequence:"✅ Perfeito! Uma VPN cifra o tráfego e protege-te mesmo em redes públicas não confiáveis."},
+   ]},
+  {icon:"🎮",scenario:"O teu amigo partilhou um link para descarregar um jogo popular 'de graça' num site que não conheces. O que fazes?",
+   choices:[
+     {icon:"⬇️",text:"Descarrego sem pensar — confio no meu amigo",type:"bad",consequence:"❌ O teu amigo pode ter partilhado sem saber que o link continha malware. Sites de jogos piratas são um dos principais vetores de vírus!"},
+     {icon:"🔍",text:"Pesquiso o site no Google para ver se tem avaliações e se é seguro",type:"good",consequence:"✅ Boa prática! Verificar a reputação de um site antes de descarregar é fundamental. Procura avaliações e sinais de certificado HTTPS."},
+     {icon:"🏪",text:"Prefiro comprar o jogo na loja oficial (Steam, Epic, etc.)",type:"good",consequence:"✅ Excelente! As lojas oficiais garantem software limpo, seguro e com suporte. O preço da segurança vale a pena!"},
+     {icon:"🦠",text:"Descarrego mas passo o antivírus depois",type:"bad",consequence:"⚠️ O antivírus pode não detetar todos os tipos de malware, especialmente novos. O melhor é não descarregar de fontes não confiáveis desde o início."},
+   ]},
+  {icon:"📸",scenario:"Um desconhecido nas redes sociais diz ser fotógrafo e pede para partilhares fotos pessoais para um 'portefólio'. O que fazes?",
+   choices:[
+     {icon:"📤",text:"Envio algumas fotos — parece legítimo e o perfil tem muitos seguidores",type:"bad",consequence:"❌ Perfis falsos podem ter muitos seguidores comprados. Partilhar fotos com desconhecidos é muito perigoso — podem ser usadas para extorsão ou assédio."},
+     {icon:"🚫",text:"Recuso e bloqueio o perfil suspeito",type:"good",consequence:"✅ Decisão correta! Proteger a tua privacidade visual é tão importante como proteger as tuas senhas. Em caso de dúvida, bloqueia e denuncia."},
+     {icon:"🔍",text:"Pesquiso o nome da pessoa e verifico se é realmente fotógrafo/a",type:"neutral",consequence:"⚠️ Melhor do que enviar cegamente, mas um perfil falso pode ter fotos roubadas de outros. Não partilhes imagens pessoais com desconhecidos na internet."},
+     {icon:"⚠️",text:"Denuncio o perfil à plataforma por comportamento suspeito",type:"good",consequence:"✅ Excelente! Denunciar ajuda a plataforma a remover perfis fraudulentos e protege outros utilizadores."},
+   ]},
+  {icon:"🔑",scenario:"Ao tentar criar conta num novo site, ele sugere que uses o login do Google ou Facebook. O que é mais seguro?",
+   choices:[
+     {icon:"🌐",text:"Uso o login do Google — é mais fácil e conveniente",type:"neutral",consequence:"⚠️ É conveniente e pode ser seguro se usares autenticação de dois fatores na conta Google. Mas se essa conta for comprometida, perdes acesso a todos os sites ligados."},
+     {icon:"📧",text:"Crio uma conta com email e uma senha forte e única",type:"good",consequence:"✅ Boa escolha! Uma senha forte e única para cada site é a melhor prática. Usa um gestor de senhas para as guardar com segurança."},
+     {icon:"🔐",text:"Uso login do Google MAS ativo autenticação em dois passos",type:"good",consequence:"✅ Excelente combinação! Login social com 2FA é muito seguro. O segundo fator (SMS ou app autenticadora) protege mesmo que a senha seja roubada."},
+     {icon:"123",text:"Uso uma senha simples como '123456' para me lembrar facilmente",type:"bad",consequence:"❌ Senhas simples são adivinhadas em segundos por ataques de força bruta. Usa sempre senhas longas, únicas e complexas ou um gestor de senhas!"},
+   ]},
+  {icon:"📞",scenario:"Recebes uma chamada de alguém que diz ser do 'suporte técnico da Microsoft' e afirma que o teu computador tem vírus graves. O que fazes?",
+   choices:[
+     {icon:"😰",text:"Fico preocupado e deixo-o aceder remotamente ao meu PC",type:"bad",consequence:"❌ Nunca dês acesso remoto a desconhecidos! Este é um dos golpes mais comuns — o 'técnico' instala malware e rouba dados bancários e senhas."},
+     {icon:"📵",text:"Desligo imediatamente — a Microsoft nunca liga sem pedido prévio",type:"good",consequence:"✅ Correto! A Microsoft, Google e outros nunca ligam espontaneamente sobre problemas no teu PC. Esta chamada é sempre fraude."},
+     {icon:"❓",text:"Pergunto o nome e número de funcionário para verificar",type:"neutral",consequence:"⚠️ Os burlões têm sempre respostas preparadas. O mais seguro é desligar e ligar tu próprio para o número oficial da empresa se tiveres dúvidas."},
+     {icon:"🔍",text:"Peço para me enviarem um email oficial com os detalhes",type:"neutral",consequence:"⚠️ Podem enviar um email falso. O melhor é desligar e verificar o estado do teu PC com um antivírus legítimo que já tenhas instalado."},
+   ]},
+  {icon:"🏫",scenario:"Um colega pede-te a senha do Wi-Fi da escola para 'só usar um bocadinho'. O que fazes?",
+   choices:[
+     {icon:"🤝",text:"Dou-lhe a senha — é meu amigo e confio nele",type:"bad",consequence:"❌ Senhas partilhadas perdem-se facilmente! O teu colega pode partilhar com outros, e a rede fica comprometida. Além disso, as suas ações na rede ficam associadas à tua conta."},
+     {icon:"🏫",text:"Sugiro que peça ao professor ou à secretaria",type:"good",consequence:"✅ Exatamente! O acesso à rede deve ser gerido pela escola. Assim cada utilizador tem as suas credenciais e há controlo adequado."},
+     {icon:"📱",text:"Partilho o hotspot do meu telemóvel em vez disso",type:"good",consequence:"✅ Boa alternativa! Partilhares o teu dados móveis é muito mais seguro do que partilhares a senha da rede escolar."},
+     {icon:"🤐",text:"Digo que não sei a senha para não me chatear",type:"neutral",consequence:"⚠️ Funciona, mas é melhor explicar porquê — não partilhar senhas de rede é uma boa prática que vale a pena defender abertamente!"},
+   ]},
+  {icon:"💬",scenario:"Recebes uma mensagem de um 'amigo' no Instagram a dizer que ganhou um iPhone e que tu também podes ganhar — só tens de seguir uma conta e partilhar os teus dados. O que fazes?",
+   choices:[
+     {icon:"🤩",text:"Parece real — o meu amigo partilhou! Clico no link e preencho os dados",type:"bad",consequence:"❌ A conta do teu amigo foi provavelmente hackeada ou é um perfil falso. Esquemas de 'ganhou um prémio' nas redes são phishing clássico — os teus dados vão para burlões!"},
+     {icon:"📞",text:"Falo com o meu amigo pessoalmente para confirmar se é verdade",type:"good",consequence:"✅ Perfeito! Confirmar por outro canal (chamada, presencialmente) antes de agir é a melhor defesa contra este tipo de golpe nas redes sociais."},
+     {icon:"🚩",text:"Denuncio a publicação/mensagem como fraude à plataforma",type:"good",consequence:"✅ Excelente! Denunciar ajuda a plataforma a remover o conteúdo e protege outros utilizadores. Faz sempre isto quando vês esquemas suspeitos!"},
+     {icon:"🔗",text:"Clico apenas para ver — não vou preencher nada",type:"bad",consequence:"⚠️ Só clicar pode já ser perigoso! Alguns links instalam malware automaticamente ou registam que o teu dispositivo está ativo. Nunca cliques em links suspeitos!"},
+   ]},
+];
+
+// ═══════════════ DADOS MODO 5 — MEMÓRIA ═══════════════
+const MEMORY_PAIRS=[
+  {threat:"🦠 Vírus",definition:"Programa que se replica e infeta outros ficheiros do sistema"},
+  {threat:"🎣 Phishing",definition:"Email ou site falso que imita uma entidade real para roubar dados"},
+  {threat:"💰 Ransomware",definition:"Malware que bloqueia os teus ficheiros e pede resgate em dinheiro"},
+  {threat:"🕵️ Spyware",definition:"Software espião que monitoriza a tua atividade sem autorização"},
+  {threat:"🤖 Botnet",definition:"Rede de computadores infetados controlados remotamente por hackers"},
+  {threat:"🚪 Backdoor",definition:"Porta de acesso oculta que permite entrada não autorizada no sistema"},
+  {threat:"🎭 Engenharia Social",definition:"Manipulação psicológica para enganar as pessoas a revelar informações"},
+  {threat:"🌊 DDoS",definition:"Ataque que sobrecarrega um servidor com pedidos para torná-lo inacessível"},
+  {threat:"🐴 Trojan",definition:"Malware disfarçado de software legítimo que abre portas ao atacante"},
+  {threat:"🔑 Keylogger",definition:"Programa que regista tudo o que escreves, incluindo senhas"},
+  {threat:"📡 Man-in-the-Middle",definition:"Ataque onde alguém interceta comunicações entre dois utilizadores"},
+  {threat:"🔓 Brute Force",definition:"Tentativa de adivinhar senhas testando automaticamente milhões de combinações"},
+  {threat:"🪤 Adware",definition:"Software que exibe anúncios indesejados e pode recolher dados de navegação"},
+  {threat:"🌐 SQL Injection",definition:"Inserção de código malicioso em campos de texto para aceder a bases de dados"},
+  {threat:"📱 Smishing",definition:"Phishing feito por SMS, com links falsos enviados por mensagem de texto"},
+  {threat:"📞 Vishing",definition:"Fraude por chamada telefónica onde o atacante se faz passar por entidade legítima"},
+];
+
+// ═══════════════ DADOS MODO 6 — SNAP (3 dificuldades) ═══════════════
+const SNAP_CARDS={
+  facil:[
+    {icon:"🔒",text:"Usar HTTPS em sites onde introduzes dados",safe:true},
+    {icon:"📧",text:"Clicar em links de emails desconhecidos",safe:false},
+    {icon:"🔑",text:"Usar senhas diferentes para cada conta",safe:true},
+    {icon:"📱",text:"Instalar apps de lojas não oficiais",safe:false},
+    {icon:"🛡️",text:"Ativar autenticação em dois fatores",safe:true},
+    {icon:"💾",text:"Fazer backup regular dos dados",safe:true},
+    {icon:"🎁",text:"Participar em sorteios pedindo dados pessoais",safe:false},
+    {icon:"🔄",text:"Manter o sistema operativo atualizado",safe:true},
+    {icon:"🤝",text:"Partilhar a senha com amigos",safe:false},
+    {icon:"🚩",text:"Denunciar conteúdo suspeito às plataformas",safe:true},
+  ],
+  medio:[
+    {icon:"🕶️",text:"Usar modo privado em computadores partilhados",safe:true},
+    {icon:"💳",text:"Guardar dados do cartão em sites não seguros",safe:false},
+    {icon:"🔍",text:"Verificar o remetente antes de abrir anexos",safe:true},
+    {icon:"🏠",text:"Publicar localização em tempo real nas redes sociais",safe:false},
+    {icon:"⚙️",text:"Ajustar definições de privacidade das redes sociais",safe:true},
+    {icon:"🏴‍☠️",text:"Descarregar filmes de sites piratas",safe:false},
+    {icon:"🗝️",text:"Usar um gestor de senhas reconhecido",safe:true},
+    {icon:"👤",text:"Aceitar pedidos de amizade de completos desconhecidos",safe:false},
+    {icon:"📶",text:"Usar Wi-Fi público sem VPN para aceder ao banco",safe:false},
+    {icon:"🔐",text:"Ativar bloqueio automático do telemóvel",safe:true},
+  ],
+  dificil:[
+    {icon:"🔌",text:"Carregar o telemóvel numa porta USB pública",safe:false},
+    {icon:"📸",text:"Publicar fotos com geolocalização GPS ativa",safe:false},
+    {icon:"🪞",text:"Usar uma senha diferente em cada conta mas guardá-las num gestor",safe:true},
+    {icon:"📡",text:"Ligar a uma rede Wi-Fi com nome de hotel sem verificar",safe:false},
+    {icon:"✈️",text:"Configurar resposta automática de férias sem revelar as datas exatas",safe:true},
+    {icon:"🔗",text:"Clicar num link encurtado recebido por SMS de número desconhecido",safe:false},
+    {icon:"🧹",text:"Apagar regularmente cookies e histórico do browser",safe:true},
+    {icon:"📲",text:"Usar a mesma senha do email na conta bancária",safe:false},
+    {icon:"👁️",text:"Verificar as permissões de apps instaladas periodicamente",safe:true},
+    {icon:"💻",text:"Deixar o computador desbloqueado numa biblioteca",safe:false},
+  ]
+};
+
+// ═══════════════ ESTADO GLOBAL ═══════════════
+let gameMode=1,score=0,elapsed=0,timerInterval=null,sndOn=true;
+// modo 1
+let cacaRounds=[],cacaIdx=0,cacaAnswered=false,cacaCorrect=0;
+// modo 2
+let senhaIdx=0,senhaPassword='',senhaApplied=new Set(),senhaCompleted=0,senhaPerfeitaDone=false;
+// modo 3
+let phishEmails=[],phishIdx=0,phishAnswered=false,phishCorrect=0;
+// modo 4
+let escolhaScenarios=[],escolhaIdx=0,escolhaAnswered=false,escolhaCorrect=0;
+// modo 5
+let memPairs=[],memFlipped=[],memMatched=0,memMoves=0,memTotal=0,memLocked=false;
+// modo 6
+let snapCards=[],snapIdx=0,snapLives=3,snapStreak=0,snapMaxStreak=0,snapCorrect=0,snapTimer=null,snapAnswered=false;
+
+// ═══════════════ UTILS ═══════════════
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+let _speakTimer=null;
+function speak(txt){if(!sndOn)return;if(_speakTimer)clearTimeout(_speakTimer);_speakTimer=setTimeout(()=>{try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='pt-PT';u.rate=0.84;u.pitch=1.05;const pt=(window.speechSynthesis.getVoices()||[]).find(v=>v.lang==='pt-PT')||null;if(pt)u.voice=pt;window.speechSynthesis.speak(u);}catch(e){}},120);}
+window.speechSynthesis?.getVoices();
+function selectMode(m){gameMode=m;for(let i=1;i<=6;i++)document.getElementById('mc'+i).classList.toggle('sel',i===m);}
+function showStart(){stopTimer();if(snapTimer){clearInterval(snapTimer);snapTimer=null;}document.getElementById('startMod').style.display='flex';document.getElementById('endMod').style.display='none';document.getElementById('vbCompanion').style.display='none';document.getElementById('progWrap').style.display='none';document.getElementById('gameArea').style.display='none';document.getElementById('kbHint').style.display='none';document.getElementById('btnPause').style.display='none';document.getElementById('pauseOverlay').style.display='none';}
+let paused=false;
+function togglePause(){
+  paused=!paused;
+  const ov=document.getElementById('pauseOverlay');
+  const btn=document.getElementById('btnPause');
+  ov.style.display=paused?'flex':'none';
+  if(btn)btn.textContent=paused?'▶️':'⏸';
+  if(paused){stopTimer();if(snapTimer)clearInterval(snapTimer);}
+  else{resumeTimer();if(document.getElementById('snapCard'))startSnapTimer();}
+}
+function vbSetMsg(txt){const b=document.getElementById('vbBubbleText');b.innerHTML=txt;const p=document.getElementById('vbBubble');p.style.animation='none';p.offsetHeight;p.style.animation='bubblePop .35s ease-out';}
+function vbCelebrate(){
+  const c=document.getElementById('vbChar');
+  const a=document.getElementById('vbWaveArm');
+  const s=document.getElementById('vbStars');
+  if(c){c.style.animation='vbCelebrate .7s ease';}
+  if(a)a.style.animation='vbWaveHand .6s ease-in-out 2';
+  if(s)s.style.opacity='1';
+  setTimeout(()=>{
+    const cEl=document.getElementById('vbChar');
+    if(cEl)cEl.style.animation='vbIdle 3s ease-in-out infinite';
+    const aEl=document.getElementById('vbWaveArm');
+    if(aEl)aEl.style.animation='';
+    const sEl=document.getElementById('vbStars');
+    if(sEl)sEl.style.opacity='0';
+  },1800);
+}
+function vbError(){
+  const c=document.getElementById('vbChar');
+  if(c){
+    c.style.animation='vbShake .4s ease';
+    c.style.filter='drop-shadow(0 3px 12px rgba(255,45,85,.5))';
+    setTimeout(()=>{
+      c.style.animation='vbIdle 3s ease-in-out infinite';
+      c.style.filter='drop-shadow(0 3px 12px rgba(0,229,255,.35))';
+    },1200);
+  }
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function updateScore(){document.getElementById('scoreDisplay').textContent='⭐ '+score;}
+function updateProgress(cur,tot){document.getElementById('progFill').style.width=(cur/tot*100)+'%';document.getElementById('progLabel').textContent=cur+' / '+tot+' concluídos';}
+function startTimer(){clearInterval(timerInterval);elapsed=0;timerInterval=setInterval(()=>{elapsed++;const m=Math.floor(elapsed/60),s=elapsed%60;document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');},1000);}
+function resumeTimer(){clearInterval(timerInterval);timerInterval=setInterval(()=>{elapsed++;const m=Math.floor(elapsed/60),s=elapsed%60;document.getElementById('timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+
+function startGame(){
+  document.getElementById('startMod').style.display='none';
+  document.getElementById('endMod').style.display='none';
+  document.getElementById('vbCompanion').style.display='flex';
+  document.getElementById('progWrap').style.display='block';
+  document.getElementById('gameArea').style.display='block';
+  score=0;updateScore();startTimer();
+  document.getElementById('kbHint').style.display='block';
+  document.getElementById('btnPause').style.display='flex';
+  if(gameMode===1)startCaca();
+  else if(gameMode===2)startSenha();
+  else if(gameMode===3)startPhishing();
+  else if(gameMode===4)startEscolhas();
+  else if(gameMode===5)startMemoria();
+  else startSnap();
+}
+
+// ═══════════════ MODO 1 — CAÇA ═══════════════
+function startCaca(){cacaRounds=shuffle([...CACA_ROUNDS]);cacaIdx=0;cacaCorrect=0;renderCacaRound();updateProgress(0,cacaRounds.length);vbSetMsg('🕵️ Encontra o comportamento perigoso!');speak('Encontra o comportamento perigoso!');}
+let cacaMultiSelected=new Set();
+function renderCacaRound(){
+  const r=cacaRounds[cacaIdx];cacaAnswered=false;cacaMultiSelected=new Set();
+  const isMulti=r.mode==='findAllDanger';
+  const confirmBtn=isMulti?`<button class="next-btn" id="cacaConfirm" onclick="confirmMultiCaca()" disabled style="margin-top:10px;opacity:.4;">Confirmar os 2 perigosos ✓</button>`:'';
+  document.getElementById('gameArea').innerHTML=`<div class="panel">
+    <div class="round-label">🕵️ CAÇA AO INTRUSO · Ronda ${cacaIdx+1}/${cacaRounds.length}${isMulti?' · <span style="color:#ff9800;">🚨 DUPLO</span>':''}</div>
+    <div class="panel-title">${r.question}</div>
+    <div class="panel-sub">${r.intro}</div>
+    <div class="behaviors-grid">${r.items.map((it,i)=>`<div class="bcard" id="bc${i}" onclick="${isMulti?`toggleMultiCaca(${i})`:`answerCaca(${i})`}"><span class="bicon">${it.icon}</span><span>${it.text}</span></div>`).join('')}</div>
+    ${confirmBtn}
+    <div id="explanation" style="display:none;"></div>
+    <div id="nextArea" style="display:none;text-align:center;"><button class="next-btn" onclick="nextCaca()">${cacaIdx<cacaRounds.length-1?'Próxima →':'Ver Resultado 🏆'}</button></div>
+  </div>`;}
+function toggleMultiCaca(idx){
+  if(cacaAnswered)return;
+  const el=document.getElementById('bc'+idx);
+  if(cacaMultiSelected.has(idx)){cacaMultiSelected.delete(idx);el.style.outline='';}
+  else if(cacaMultiSelected.size<2){cacaMultiSelected.add(idx);el.style.outline='2px solid #ff9800';}
+  const btn=document.getElementById('cacaConfirm');
+  if(btn){btn.disabled=cacaMultiSelected.size<2;btn.style.opacity=cacaMultiSelected.size<2?'.4':'1';}
+}
+function confirmMultiCaca(){
+  if(cacaAnswered||cacaMultiSelected.size<2)return;cacaAnswered=true;
+  const r=cacaRounds[cacaIdx];
+  const dangerIdxs=r.items.map((it,i)=>!it.safe?i:-1).filter(i=>i>=0);
+  const ok=[...cacaMultiSelected].every(i=>dangerIdxs.includes(i))&&cacaMultiSelected.size===dangerIdxs.length;
+  r.items.forEach((it,i)=>{
+    const el=document.getElementById('bc'+i);el.style.outline='';el.classList.add('disabled');
+    const bdg=document.createElement('span');bdg.className='badge-corner';
+    if(!it.safe){el.classList.add(cacaMultiSelected.has(i)?'correct':'reveal-danger');bdg.textContent='⚠️';}
+    else{el.classList.add('reveal-safe');bdg.textContent='✅';}
+    el.appendChild(bdg);
+  });
+  showExplanationCaca(r,ok);
+}
+function answerCaca(idx){
+  if(cacaAnswered)return;cacaAnswered=true;
+  const r=cacaRounds[cacaIdx];const chosen=r.items[idx];
+  const ok=r.mode==='findSafe'?chosen.safe:!chosen.safe;
+  r.items.forEach((it,i)=>{
+    const el=document.getElementById('bc'+i);el.classList.add('disabled');
+    const bdg=document.createElement('span');bdg.className='badge-corner';
+    if(r.mode==='findSafe'){el.classList.add(it.safe?'correct':'reveal-danger');bdg.textContent=it.safe?'✅':'⚠️';}
+    else{el.classList.add(!it.safe?'correct':'reveal-safe');bdg.textContent=!it.safe?'⚠️':'✅';}
+    if(i===idx&&!ok){el.classList.remove('correct','reveal-safe','reveal-danger');el.classList.add('wrong');}
+    el.appendChild(bdg);
+  });
+  showExplanationCaca(r,ok);
+}
+function showExplanationCaca(r,ok){
+  document.getElementById('explanation').style.display='block';
+  document.getElementById('explanation').innerHTML=`<div class="explanation-box">💡 <strong>${ok?'Correto! ✅':'Errado! ❌'}</strong> ${r.explanation}<br><button onclick="saveToNotebook(this.dataset.tip);this.textContent='📓 Guardado!';this.disabled=true;" data-tip="${r.explanation.replace(/<[^>]*>/g,'')}" style="margin-top:8px;font-family:'Boogaloo',cursive;font-size:12px;padding:5px 12px;border-radius:20px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:#00e5ff;cursor:pointer;">📓 Guardar Dica</button></div>`;
+  if(ok){score+=r.mode==='findAllDanger'?180:100;cacaCorrect++;updateScore();vbCelebrate();vbSetMsg(r.mode==='findAllDanger'?'🚨 Encontraste os 2 perigos! Expert!':'🎉 Correto! Muito bem!');showToast(r.mode==='findAllDanger'?'✅ +180 pontos!':'✅ +100 pontos!');}
+  else{vbError();vbSetMsg('❌ Não foi desta! Lê bem a explicação! 💡');showToast('❌ Tenta na próxima!');}
+  speak(ok?'Muito bem! Correto!':'Não foi desta! Lê a explicação!');
+  updateProgress(cacaIdx+1,cacaRounds.length);
+  document.getElementById('nextArea').style.display='block';
+}
+function nextCaca(){cacaIdx++;if(cacaIdx>=cacaRounds.length)endGame();else{renderCacaRound();vbSetMsg('🔍 Mais um intruso para encontrar!');}}
+
+// ═══════════════ MODO 2 — SENHA ═══════════════
+function startSenha(){window._senhaC=shuffle([...SENHA_CHALLENGES]);senhaIdx=0;senhaCompleted=0;renderSenhaChallenge();updateProgress(0,window._senhaC.length);vbSetMsg('🔐 Transforma esta senha fraca em inquebrável!');}
+function renderSenhaChallenge(){
+  const ch=window._senhaC[senhaIdx];senhaPassword=ch.base;senhaApplied=new Set();senhaPerfeitaDone=false;
+  document.getElementById('gameArea').innerHTML=`<div class="panel">
+    <div class="round-label">🔐 ORDENA A SENHA · Desafio ${senhaIdx+1}/${window._senhaC.length}</div>
+    <div class="panel-title">Senha original: demasiado fraca!</div>
+    <div class="panel-sub">${ch.hint}</div>
+    <div class="senha-display weak" id="senhaDisp">${ch.base}</div>
+    <div class="strength-bar"><div class="strength-seg" id="ss1"></div><div class="strength-seg" id="ss2"></div><div class="strength-seg" id="ss3"></div><div class="strength-seg" id="ss4"></div></div>
+    <div class="strength-label" id="sLbl" style="color:#ff6b8a;">🔴 Senha Muito Fraca</div>
+    <div style="margin-bottom:8px;font-family:'Boogaloo',cursive;font-size:13px;color:rgba(0,229,255,.7);">✅ Regras a cumprir:</div>
+    <div class="rules-grid">
+      <div class="rule-item" id="r-len"><span class="r-icon">📏</span>Mínimo 8 caracteres</div>
+      <div class="rule-item" id="r-up"><span class="r-icon">🔠</span>Letra maiúscula</div>
+      <div class="rule-item" id="r-num"><span class="r-icon">🔢</span>Número incluído</div>
+      <div class="rule-item" id="r-sym"><span class="r-icon">💥</span>Símbolo especial</div>
+    </div>
+    <div style="margin:10px 0 8px;font-family:'Boogaloo',cursive;font-size:13px;color:rgba(0,229,255,.7);">🛠️ Aplica as melhorias:</div>
+    <div class="actions-grid">${ch.actions.map(a=>`<button class="action-btn" id="act-${a.id}" onclick="applyAction('${a.id}')"><span class="a-icon">${a.icon}</span><span><strong>${a.label}</strong><br><span style="font-size:.8em;opacity:.7">${a.desc}</span></span></button>`).join('')}</div>
+    <div class="coin-badge" id="sCoins">🪙 0 pontos ganhos</div>
+    <div id="senhaDone" style="display:none;text-align:center;margin-top:12px;">
+      <div class="explanation-box" id="senhaDoneMsg"></div>
+      <button class="next-btn" onclick="nextSenha()" style="margin-top:10px;">${senhaIdx<window._senhaC.length-1?'Próximo Desafio →':'Ver Resultado 🏆'}</button>
+    </div>
+  </div>`;updateSenhaUI();}
+function applyAction(id){const ch=window._senhaC[senhaIdx];if(senhaApplied.has(id))return;const act=ch.actions.find(a=>a.id===id);if(!act)return;senhaPassword=act.apply(senhaPassword);senhaApplied.add(id);document.getElementById('act-'+id).classList.add('used');score+=50;updateScore();showToast('🛠️ +50 pontos!');vbCelebrate();
+  if(act.why)vbSetMsg('💡 '+act.why);
+  const d=document.getElementById('senhaDisp');if(d){d.style.transform='scale(1.06)';d.style.transition='transform .15s';setTimeout(()=>{d.style.transform='scale(1)';},150);}
+  updateSenhaUI();}
+function calcStr(p){let s=0;if(p.length>=8)s++;if(/[A-Z]/.test(p))s++;if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;return s;}
+function updateSenhaUI(){
+  const p=senhaPassword,s=calcStr(p);
+  const d=document.getElementById('senhaDisp');
+  if(d){d.textContent=p;const lvl=['weak','weak','medium','medium','strong'][Math.min(s,4)];d.className='senha-display '+lvl;if(s===4)d.className='senha-display perfect';}
+  for(let i=1;i<=4;i++){const el=document.getElementById('ss'+i);if(el)el.className='strength-seg'+(i<=s?' s'+i:'');}
+  const lbls=['','🔴 Senha Muito Fraca','🟠 Senha Fraca','🟡 Senha Razoável','🟢 Senha Forte! 💪'];
+  const cols=['','#ff6b8a','#ff9800','#ffd600','#00e676'];
+  const lbl=document.getElementById('sLbl');if(lbl){lbl.textContent=lbls[s];lbl.style.color=cols[s];}
+  [{id:'r-len',ok:p.length>=8},{id:'r-up',ok:/[A-Z]/.test(p)},{id:'r-num',ok:/[0-9]/.test(p)},{id:'r-sym',ok:/[^A-Za-z0-9]/.test(p)}].forEach(r=>{const el=document.getElementById(r.id);if(el)el.classList.toggle('done',r.ok);});
+  const co=document.getElementById('sCoins');if(co)co.textContent=`🪙 ${senhaApplied.size*50} pontos ganhos`;
+  if(s===1)vbSetMsg('Ainda fraca! Aplica mais melhorias! 💪');
+  else if(s===2)vbSetMsg('Melhor! Continua! 🔧');
+  else if(s===3)vbSetMsg('Quase lá! Falta mais uma regra! 🔥');
+  else if(s===4&&!senhaPerfeitaDone){senhaPerfeitaDone=true;vbSetMsg('🎉 PERFEITA! Senha inquebrável! 🔒✨');speak('Parabéns! Senha perfeita!');score+=200;updateScore();showToast('🏆 +200 pontos bónus!');vbCelebrate();const done=document.getElementById('senhaDone'),msg=document.getElementById('senhaDoneMsg');if(done)done.style.display='block';if(msg)msg.innerHTML=`✅ <strong>Excelente!</strong> A senha <strong>"${p}"</strong> tem ${p.length} caracteres com maiúsculas, números e símbolos — inquebrável! 🔐`;document.querySelectorAll('.action-btn:not(.used)').forEach(b=>b.disabled=true);senhaCompleted++;}
+  else if(s===4&&senhaPerfeitaDone){/* já celebrado, não repete */}}
+function nextSenha(){senhaIdx++;if(senhaIdx>=window._senhaC.length)endGame();else{renderSenhaChallenge();updateProgress(senhaIdx,window._senhaC.length);vbSetMsg('🔐 Nova senha para melhorar! 💪');}}
+
+// ═══════════════ MODO 3 — PHISHING ═══════════════
+function startPhishing(){phishEmails=shuffle([...PHISHING_EMAILS]);phishIdx=0;phishCorrect=0;renderPhishing();updateProgress(0,phishEmails.length);vbSetMsg('📧 Analisa bem o email!<br>É <strong>phishing</strong> ou <strong>legítimo</strong>?');speak('Analisa o email. É phishing ou legítimo?');}
+function renderPhishing(){
+  const em=phishEmails[phishIdx];phishAnswered=false;
+  document.getElementById('gameArea').innerHTML=`<div class="panel">
+    <div class="round-label">📧 PHISHING OU LEGÍTIMO? · ${phishIdx+1}/${phishEmails.length}</div>
+    <div class="panel-title">Analisa o email com atenção!</div>
+    <div class="panel-sub">Observa o remetente, os links e a linguagem utilizada 🔍</div>
+    <div class="email-card">
+      <div class="email-header">
+        <div class="email-field"><span class="email-field-label">De:</span><span class="email-field-val" id="efrom">${em.from}</span></div>
+        <div class="email-field"><span class="email-field-label">Assunto:</span><span class="email-field-val">${em.subject}</span></div>
+      </div>
+      <div class="email-body">${em.body}</div>
+    </div>
+    <div class="verdict-row">
+      <button class="verdict-btn phish-btn" id="vPhish" onclick="answerPhishing(true)">🎣 É Phishing!</button>
+      <button class="verdict-btn legit-btn" id="vLegit" onclick="answerPhishing(false)">✅ É Legítimo!</button>
+    </div>
+    <div id="phishExp" style="display:none;"></div>
+    <div id="phishNext" style="display:none;text-align:center;"><button class="next-btn" onclick="nextPhishing()">${phishIdx<phishEmails.length-1?'Próximo Email →':'Ver Resultado 🏆'}</button></div>
+  </div>`;}
+function answerPhishing(guessPhish){
+  if(phishAnswered)return;phishAnswered=true;
+  const em=phishEmails[phishIdx];const ok=(guessPhish===em.isPhishing);
+  document.getElementById('vPhish').classList.add('disabled');document.getElementById('vLegit').classList.add('disabled');
+  if(guessPhish){document.getElementById('vPhish').classList.add(ok?'correct':'wrong');if(!ok)document.getElementById('vLegit').classList.add('correct');}
+  else{document.getElementById('vLegit').classList.add(ok?'correct':'wrong');if(!ok)document.getElementById('vPhish').classList.add('correct');}
+  const cluesHtml=em.clues.map(c=>`<li><span class="ci">${em.isPhishing?'🚨':'✅'}</span>${c}</li>`).join('');
+  document.getElementById('phishExp').style.display='block';
+  document.getElementById('phishExp').innerHTML=`<div class="explanation-box">
+    <strong>${ok?(em.isPhishing?'✅ Correto! Era phishing!':'✅ Correto! Era legítimo!'):(em.isPhishing?'❌ Errado! Era phishing!':'❌ Errado! Era legítimo!')}</strong><br>${em.explanation}
+    <ul class="clue-list" style="margin-top:8px;">${cluesHtml}</ul>
+    <button onclick="saveToNotebook(this.dataset.tip);this.textContent='📓 Guardado!';this.disabled=true;" data-tip="${em.explanation.replace(/<[^>]*>/g,'')}" style="margin-top:8px;font-family:'Boogaloo',cursive;font-size:12px;padding:5px 12px;border-radius:20px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.3);color:#00e5ff;cursor:pointer;">📓 Guardar Dica</button>
+  </div>`;
+  if(ok){score+=120;phishCorrect++;updateScore();vbCelebrate();vbSetMsg(em.isPhishing?'🎣 Apanhaste o phishing! Expert!':'✅ Legítimo! Boas olhos!');showToast('✅ +120 pontos!');}
+  else{vbError();vbSetMsg('❌ Cuidado! Lê bem as dicas! 💡');showToast('❌ Errado! Lê as pistas!');}
+  speak(ok?'Muito bem! Correto!':'Não foi desta! Lê as pistas!');
+  updateProgress(phishIdx+1,phishEmails.length);document.getElementById('phishNext').style.display='block';
+}
+function nextPhishing(){phishIdx++;if(phishIdx>=phishEmails.length)endGame();else{renderPhishing();vbSetMsg('📧 Próximo email! Mantém o foco! 🔍');}}
+
+// ═══════════════ MODO 4 — ESCOLHAS DIGITAIS ═══════════════
+function startEscolhas(){escolhaScenarios=shuffle([...ESCOLHAS_SCENARIOS]);escolhaIdx=0;escolhaCorrect=0;renderEscolha();updateProgress(0,escolhaScenarios.length);vbSetMsg('🎭 O que farias nesta situação?<br>Escolhe a melhor opção!');speak('O que farias nesta situação?');}
+function renderEscolha(){
+  const sc=escolhaScenarios[escolhaIdx];escolhaAnswered=false;
+  document.getElementById('gameArea').innerHTML=`<div class="panel">
+    <div class="round-label">🎭 ESCOLHAS DIGITAIS · Situação ${escolhaIdx+1}/${escolhaScenarios.length}</div>
+    <div class="panel-title">O que farias?</div>
+    <div class="scenario-box"><span class="scene-icon">${sc.icon}</span>${sc.scenario}</div>
+    <div class="choices-list">${sc.choices.map((ch,i)=>`<button class="choice-btn" id="ch${i}" onclick="answerEscolha(${i})"><span class="ch-icon">${ch.icon}</span><span>${ch.text}</span></button>`).join('')}</div>
+    <div id="escExp" style="display:none;"></div>
+    <div id="escNext" style="display:none;text-align:center;margin-top:10px;"><button class="next-btn" onclick="nextEscolha()">${escolhaIdx<escolhaScenarios.length-1?'Próxima Situação →':'Ver Resultado 🏆'}</button></div>
+  </div>`;}
+function answerEscolha(idx){
+  if(escolhaAnswered)return;escolhaAnswered=true;
+  const sc=escolhaScenarios[escolhaIdx];const ch=sc.choices[idx];
+  sc.choices.forEach((_,i)=>document.getElementById('ch'+i).classList.add('disabled'));
+  const el=document.getElementById('ch'+idx);
+  el.classList.add(ch.type==='good'?'good':ch.type==='bad'?'bad':'neutral');
+  const boxCls=ch.type==='good'?'good-con':ch.type==='bad'?'bad-con':'neutral-con';
+  document.getElementById('escExp').style.display='block';
+  const tipText=ch.consequence.replace(/<[^>]*>/g,'').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  document.getElementById('escExp').innerHTML=`<div class="consequence-box ${boxCls}">${ch.consequence}<br><button onclick="saveToNotebook(this.dataset.tip);this.textContent='📓 Guardado!';this.disabled=true;" data-tip="${tipText}" style="margin-top:8px;font-family:'Boogaloo',cursive;font-size:12px;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:inherit;cursor:pointer;">📓 Guardar Dica</button></div>`;
+  if(ch.type==='good'){score+=100;escolhaCorrect++;updateScore();vbCelebrate();vbSetMsg('🌟 Excelente decisão digital!');showToast('✅ +100 pontos!');}
+  else if(ch.type==='neutral'){score+=40;updateScore();vbSetMsg('🤔 Razoável, mas há escolha melhor!');showToast('⚠️ +40 pontos');}
+  else{vbError();vbSetMsg('❌ Cuidado! Aprende com este erro! 💡');showToast('❌ Escolha perigosa!');}
+  speak(ch.type==='good'?'Excelente decisão!':'Aprende com este erro!');
+  updateProgress(escolhaIdx+1,escolhaScenarios.length);document.getElementById('escNext').style.display='block';
+}
+function nextEscolha(){escolhaIdx++;if(escolhaIdx>=escolhaScenarios.length)endGame();else{renderEscolha();vbSetMsg('🎭 Nova situação! Pensa bem antes de escolher!');}}
+
+// Paleta de cores únicas para pares de memória
+const PAIR_COLORS=[
+  {bg:'rgba(255,45,85,.18)',border:'rgba(255,45,85,.7)',text:'#ff9aaa',icon:'🔴',label:'Vermelho'},
+  {bg:'rgba(0,200,83,.15)',border:'rgba(0,200,83,.7)',text:'#69ffaa',icon:'🟢',label:'Verde'},
+  {bg:'rgba(255,152,0,.15)',border:'rgba(255,152,0,.7)',text:'#ffd080',icon:'🟠',label:'Laranja'},
+  {bg:'rgba(124,58,237,.20)',border:'rgba(167,139,250,.7)',text:'#c4b5fd',icon:'🟣',label:'Roxo'},
+  {bg:'rgba(0,229,255,.15)',border:'rgba(0,229,255,.7)',text:'#a0efff',icon:'🔵',label:'Ciano'},
+  {bg:'rgba(255,215,0,.15)',border:'rgba(255,215,0,.7)',text:'#ffe066',icon:'🟡',label:'Amarelo'},
+  {bg:'rgba(236,72,153,.18)',border:'rgba(236,72,153,.7)',text:'#f9a8d4',icon:'🩷',label:'Rosa'},
+  {bg:'rgba(16,185,129,.15)',border:'rgba(16,185,129,.7)',text:'#6ee7b7',icon:'🟩',label:'Esmeralda'},
+];
+
+// ═══════════════ MODO 5 — MEMÓRIA ═══════════════
+let memoriaLevel=1;
+function startMemoria(){
+  memoriaLevel=1;startMemoriaLevel();}
+function startMemoriaLevel(){
+  const numPairs=memoriaLevel===1?4:memoriaLevel===2?6:8;
+  const pairs=shuffle([...MEMORY_PAIRS]).slice(0,numPairs);
+  memPairs=pairs;memFlipped=[];memMatched=0;memMoves=0;memLocked=false;
+  memTotal=pairs.length;
+  const cards=[];
+  pairs.forEach((p,i)=>{
+    const col=PAIR_COLORS[i%PAIR_COLORS.length];
+    cards.push({id:'t'+i,pairId:i,type:'threat',text:p.threat,color:col,icon:p.threat.split(' ')[0]||'🛡️'});
+    cards.push({id:'d'+i,pairId:i,type:'definition',text:p.definition,color:col,icon:p.threat.split(' ')[0]||'🛡️'});
+  });
+  window._memCards=shuffle(cards);
+  renderMemoria();updateProgress(0,memTotal);vbSetMsg(`🧠 Nível ${memoriaLevel} — ${memTotal} pares!<br>Cada cor é um par!`);speak('Encontra os pares! Cada cor é um par!');}
+function renderMemoria(){
+  const cols=memTotal<=8?4:4;
+  document.getElementById('gameArea').innerHTML=`<div class="panel">
+    <div class="round-label">🧠 MEMÓRIA DE AMEAÇAS · Nível ${memoriaLevel}/3</div>
+    <div class="panel-title">Encontra os pares: Ameaça + Definição</div>
+    <div class="mem-stats">
+      <span class="mem-stat">🔄 Tentativas: <strong id="mMoves">0</strong></span>
+      <span class="mem-stat">✅ Pares: <strong id="mMatched">0</strong>/${memTotal}</span>
+    </div>
+    <div class="memory-grid" id="memGrid" style="grid-template-columns:repeat(${cols},1fr);">
+      ${window._memCards.map(c=>`
+        <div class="mem-card" id="mc-${c.id}" data-id="${c.id}" data-pair="${c.pairId}" onclick="flipCard('${c.id}')">
+          <div class="mem-card-inner">
+            <div class="mem-front">🛡️</div>
+            <div class="mem-back" style="background:${c.color.bg};border:2px solid ${c.color.border};color:${c.color.text};border-radius:10px;">${c.text}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+  </div>`;}
+function flipCard(id){
+  if(memLocked)return;
+  const card=window._memCards.find(c=>c.id===id);if(!card||card.matched)return;
+  const el=document.getElementById('mc-'+id);if(el.classList.contains('flipped')||el.classList.contains('matched'))return;
+  el.classList.add('flipped');memFlipped.push(id);
+  if(memFlipped.length===2){
+    memMoves++;document.getElementById('mMoves').textContent=memMoves;
+    memLocked=true;
+    const [a,b]=memFlipped.map(i=>window._memCards.find(c=>c.id===i));
+    if(a.pairId===b.pairId&&a.type!==b.type){
+      // match
+      setTimeout(()=>{
+        [a,b].forEach(c=>{
+          c.matched=true;
+          const e=document.getElementById('mc-'+c.id);
+          e.classList.add('matched');
+          e.classList.remove('flipped');
+          e.style.border=`2px solid ${c.color.border}`;
+          e.style.boxShadow=`0 0 12px ${c.color.border.replace('.7','.4')}`;
+        });
+        memMatched++;document.getElementById('mMatched').textContent=memMatched;
+        score+=150;updateScore();vbCelebrate();vbSetMsg('🎉 Par encontrado!');showToast('✅ +150 pontos!');
+        updateProgress(memMatched,memTotal);memFlipped=[];memLocked=false;
+        if(memMatched===memTotal){
+          if(memoriaLevel<3){
+            setTimeout(()=>{memoriaLevel++;showToast(`🎉 Nível ${memoriaLevel}! Mais pares!`);vbSetMsg(`🔥 Nível ${memoriaLevel}! Mais desafiante!`);startMemoriaLevel();},900);
+          } else {setTimeout(endGame,600);}
+        }
+      },500);
+    } else {
+      setTimeout(()=>{
+        memFlipped.forEach(i=>{const e=document.getElementById('mc-'+i);e.classList.add('wrong-flash');setTimeout(()=>{e.classList.remove('flipped','wrong-flash');},300);});
+        setTimeout(()=>{memFlipped=[];memLocked=false;},650);
+        vbError();vbSetMsg('❌ Não é par! Tenta outra vez!');
+      },800);
+    }
+  }
+}
+
+// ═══════════════ MODO 6 — SNAP ═══════════════
+let snapDifficulty='facil';
+function startSnap(){
+  // Mostrar seletor de dificuldade
+  document.getElementById('gameArea').innerHTML=`<div class="panel">
+    <div class="round-label">⚡ SNAP! SEGURO / PERIGOSO</div>
+    <div class="panel-title">Escolhe a dificuldade!</div>
+    <div class="panel-sub">Cada nível tem cartas mais subtis e menos tempo para responder</div>
+    <div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+      <button class="choice-btn" onclick="startSnapDiff('facil')" style="border-color:rgba(0,200,83,.4);"><span class="ch-icon">🟢</span><span><strong>Fácil</strong> — 6 segundos por carta, comportamentos óbvios</span></button>
+      <button class="choice-btn" onclick="startSnapDiff('medio')" style="border-color:rgba(255,152,0,.4);"><span class="ch-icon">🟡</span><span><strong>Médio</strong> — 5 segundos por carta, situações do dia a dia</span></button>
+      <button class="choice-btn" onclick="startSnapDiff('dificil')" style="border-color:rgba(255,45,85,.4);"><span class="ch-icon">🔴</span><span><strong>Difícil</strong> — 4 segundos por carta, situações subtis e técnicas</span></button>
+    </div>
+  </div>`;
+  vbSetMsg('⚡ Escolhe a dificuldade!<br>Quanto te atreves? 😏');
+}
+function startSnapDiff(diff){
+  snapDifficulty=diff;
+  snapCards=shuffle([...SNAP_CARDS[diff]]);snapIdx=0;snapLives=3;snapStreak=0;snapMaxStreak=0;snapCorrect=0;
+  const diffLabel={facil:'🟢 Fácil',medio:'🟡 Médio',dificil:'🔴 Difícil'};
+  renderSnap();
+  vbSetMsg(`⚡ ${diffLabel[diff]}! Reage rápido!<br>Seguro ou Perigoso? 🛡️⚠️`);
+  speak('Reage rápido! É seguro ou perigoso?');
+}
+function renderSnap(){
+  if(snapIdx>=snapCards.length){endGame();return;}
+  const card=snapCards[snapIdx];snapAnswered=false;
+  document.getElementById('progWrap').style.display='none';
+  document.getElementById('gameArea').innerHTML=`<div class="panel">
+    <div class="round-label">⚡ SNAP! SEGURO / PERIGOSO</div>
+    <div class="snap-score-row">
+      <span class="snap-badge lives">${'❤️'.repeat(snapLives)}${'🖤'.repeat(3-snapLives)}</span>
+      <span class="snap-badge streak">🔥 Streak: ${snapStreak}</span>
+      <span class="snap-badge total">📋 ${snapIdx+1}/${snapCards.length}</span>
+    </div>
+    <div class="snap-timer-bar"><div class="snap-timer-fill" id="snapTimerFill" style="width:100%;transition:none;"></div></div>
+    <div class="snap-card-area">
+      <div class="snap-card entering" id="snapCard">
+        <span class="snap-icon-big">${card.icon}</span>
+        <div class="snap-text">${card.text}</div>
+      </div>
+    </div>
+    <div class="snap-btns">
+      <button class="snap-btn snap-safe-btn" onclick="answerSnap(true)">✅ SEGURO</button>
+      <button class="snap-btn snap-danger-btn" onclick="answerSnap(false)">⚠️ PERIGOSO</button>
+    </div>
+    <div class="snap-feedback" id="snapFeedback"></div>
+  </div>`;
+  startSnapTimer();}
+let snapTimeLeft=0;
+function startSnapTimer(){
+  if(snapTimer)clearInterval(snapTimer);snapTimeLeft=100;
+  const dur={facil:6,medio:5,dificil:4}[snapDifficulty]||5;
+  const fill=document.getElementById('snapTimerFill');
+  if(fill){fill.style.transition='none';fill.style.width='100%';fill.offsetHeight;fill.style.transition=`width ${dur}s linear`;fill.style.width='0%';}
+  snapTimer=setInterval(()=>{snapTimeLeft-=2;if(snapTimeLeft<=30&&fill)fill.className='snap-timer-fill urgent';if(snapTimeLeft<=0){clearInterval(snapTimer);if(!snapAnswered)timeoutSnap();}},100*dur/5);}
+function timeoutSnap(){snapAnswered=true;snapStreak=0;snapLives--;const fb=document.getElementById('snapFeedback');if(fb)fb.innerHTML=`<span style="color:#ff9800;">⏰ Tempo esgotado! Era ${snapCards[snapIdx].safe?'✅ SEGURO':'⚠️ PERIGOSO'}!</span>`;vbSetMsg('⏰ Tempo esgotado! Mais rápido! 💨');setTimeout(()=>{if(snapLives<=0)endGame();else{snapIdx++;renderSnap();}},1500);}
+function answerSnap(isSafe){
+  if(snapAnswered)return;snapAnswered=true;clearInterval(snapTimer);
+  const card=snapCards[snapIdx];const ok=(isSafe===card.safe);
+  const fill=document.getElementById('snapTimerFill');if(fill){fill.style.transition='none';fill.style.width='0%';}
+  const snapEl=document.getElementById('snapCard');
+  if(ok){snapStreak++;snapMaxStreak=Math.max(snapMaxStreak,snapStreak);score+=50+(snapStreak>2?snapStreak*10:0);updateScore();if(snapEl)snapEl.classList.add(card.safe?'snap-safe':'snap-danger');snapCorrect++;const bonus=snapStreak>2?` (+🔥${snapStreak} streak!)`:'';vbSetMsg(snapStreak>2?`🔥 STREAK x${snapStreak}! Imparável!`:'✅ Correto! Rápido!');showToast(`✅ +${50+(snapStreak>2?snapStreak*10:0)}${bonus}`);const fb=document.getElementById('snapFeedback');if(fb)fb.innerHTML=`<span style="color:#00e676;">✅ ${card.safe?'Seguro':'Perigoso'}! Correto!</span>`;}
+  else{snapStreak=0;snapLives--;vbError();vbSetMsg('❌ Errado! Tens '+snapLives+' vidas restantes!');const fb=document.getElementById('snapFeedback');if(fb)fb.innerHTML=`<span style="color:#ff6b8a;">❌ Errado! Era ${card.safe?'✅ SEGURO':'⚠️ PERIGOSO'}!</span>`;showToast('❌ -1 vida!');const sc=document.getElementById('snapCard');if(sc)sc.classList.add('snap-wrong-shake');}
+  setTimeout(()=>{if(snapLives<=0)endGame();else{snapIdx++;if(snapIdx>=snapCards.length)endGame();else renderSnap();}},1400);}
+
+// ═══════════════ CRACHÁS ═══════════════
+const ALL_BADGES=[
+  {id:'detetive_master',name:'Detetive Master',icon:'🕵️',color:'gold',desc:'Identificou todos os phishings corretamente',check:()=>gameMode===3&&phishCorrect===phishEmails.length&&phishEmails.length>0},
+  {id:'senha_inquebravel',name:'Senha Inquebrável',icon:'🔐',color:'cyan',desc:'Completou 3 desafios de senha com força máxima',check:()=>gameMode===2&&senhaCompleted>=3},
+  {id:'streak_10',name:'Streak x10',icon:'🔥',color:'red',desc:'Atingiu um streak de 10 no Snap',check:()=>gameMode===6&&snapMaxStreak>=10},
+  {id:'intruso_expert',name:'Intruso Expert',icon:'🎯',color:'purple',desc:'Encontrou todos os intrusos sem errar',check:()=>gameMode===1&&cacaCorrect===cacaRounds.length&&cacaRounds.length>0},
+  {id:'escolha_certa',name:'Escolha Certa',icon:'✅',color:'green',desc:'Tomou todas as decisões corretas',check:()=>gameMode===4&&escolhaCorrect===escolhaScenarios.length&&escolhaScenarios.length>0},
+  {id:'memoria_fotografica',name:'Memória Fotográfica',icon:'🧠',color:'cyan',desc:'Completou o modo memória sem erros',check:()=>gameMode===5&&memMoves===memTotal},
+  {id:'tres_estrelas',name:'3 Estrelas',icon:'⭐',color:'gold',desc:'Obteve 3 estrelas num modo',check:()=>{const r=gameMode===1?cacaCorrect/cacaRounds.length:gameMode===2?senhaCompleted/window._senhaC.length:gameMode===3?phishCorrect/phishEmails.length:gameMode===4?escolhaCorrect/escolhaScenarios.length:gameMode===5?memMatched/memTotal:snapCorrect/snapCards.length;return r>=0.8;}},
+  {id:'snap_dificil',name:'Snap Hardcore',icon:'⚡',color:'red',desc:'Completou o Snap no modo Difícil',check:()=>gameMode===6&&snapDifficulty==='dificil'&&snapCorrect>=8},
+];
+let earnedBadges=JSON.parse(localStorage.getItem('vb_badges')||'[]');
+
+function checkAndAwardBadges(){
+  const newBadges=[];
+  ALL_BADGES.forEach(b=>{
+    if(!earnedBadges.includes(b.id)&&b.check()){
+      earnedBadges.push(b.id);
+      newBadges.push(b);
+    }
+  });
+  localStorage.setItem('vb_badges',JSON.stringify(earnedBadges));
+  return newBadges;
+}
+
+function renderBadges(newBadges){
+  const el=document.getElementById('endBadges');
+  if(!el)return;
+  const allEarned=ALL_BADGES.filter(b=>earnedBadges.includes(b.id));
+  if(allEarned.length===0){el.innerHTML='';return;}
+  const newIds=newBadges.map(b=>b.id);
+  el.innerHTML=`<div style="font-family:'Boogaloo',cursive;font-size:13px;color:rgba(0,229,255,.7);margin:10px 0 6px;">
+    ${newBadges.length>0?`🏅 <strong style="color:#ffd600;">+${newBadges.length} crachá${newBadges.length>1?'s':''} novo${newBadges.length>1?'s':''}!</strong>`:'🏅 Os teus crachás:'}
+  </div>
+  <div class="badges-wrap">
+    ${allEarned.map((b,i)=>`
+      <div class="badge-item ${b.color}" style="animation-delay:${i*0.1}s;" title="${b.desc}">
+        <span class="badge-icon">${b.icon}</span>
+        <span class="badge-name">${b.name}${newIds.includes(b.id)?' ✨':''}</span>
+      </div>`).join('')}
+  </div>`;
+}
+
+function renderFeedback(ratio,gameMode){
+  const el=document.getElementById('endFeedback');
+  if(!el)return;
+  const modeNames={1:'Caça ao Intruso',2:'Ordena a Senha',3:'Phishing',4:'Escolhas Digitais',5:'Memória',6:'Snap'};
+  // Guardar histórico de performance por modo
+  const histKey='vb_perf';
+  const hist=JSON.parse(localStorage.getItem(histKey)||'{}');
+  hist[gameMode]=hist[gameMode]||[];
+  hist[gameMode].push(Math.round(ratio*100));
+  if(hist[gameMode].length>10)hist[gameMode].shift();
+  localStorage.setItem(histKey,JSON.stringify(hist));
+  // Encontrar modo mais fraco
+  const modes=Object.keys(hist).filter(m=>hist[m].length>=2);
+  if(modes.length<2){el.innerHTML='';return;}
+  const avgs=modes.map(m=>({m,avg:hist[m].reduce((a,b)=>a+b,0)/hist[m].length}));
+  avgs.sort((a,b)=>a.avg-b.avg);
+  const weakest=avgs[0];
+  if(weakest.m==gameMode&&ratio<0.7){
+    el.innerHTML=`<div class="end-feedback-box">💡 Estás com dificuldades em <strong>${modeNames[weakest.m]}</strong> (média: ${Math.round(weakest.avg)}%). Pratica mais este modo!</div>`;
+  } else if(ratio===1){
+    el.innerHTML=`<div class="end-feedback-box" style="background:rgba(0,200,83,.08);border-color:rgba(0,200,83,.3);color:#69ffaa;">🌟 Perfeito neste modo! Experimenta o <strong>${modeNames[avgs[0].m]}</strong> para subir a média!</div>`;
+  } else {
+    el.innerHTML='';
+  }
+}
+
+// ═══════════════ FIM DO JOGO ═══════════════
+// Caderno de dicas
+let dicas=[];
+function saveToNotebook(tip){if(!dicas.includes(tip)){dicas.push(tip);showToast('📓 Dica guardada no Caderno!');}}
+
+function endGame(){
+  stopTimer();if(snapTimer){clearInterval(snapTimer);snapTimer=null;}
+  paused=false;
+  document.getElementById('vbCompanion').style.display='none';
+  document.getElementById('progWrap').style.display='none';
+  document.getElementById('gameArea').style.display='none';
+  document.getElementById('btnPause').style.display='none';
+  document.getElementById('pauseOverlay').style.display='none';
+  document.getElementById('kbHint').style.display='none';
+  let total,correct,maxScore;
+  if(gameMode===1){total=cacaRounds.length;correct=cacaCorrect;maxScore=total*100;}
+  else if(gameMode===2){total=window._senhaC.length;correct=senhaCompleted;maxScore=total*(5*50+200);}
+  else if(gameMode===3){total=phishEmails.length;correct=phishCorrect;maxScore=total*120;}
+  else if(gameMode===4){total=escolhaScenarios.length;correct=escolhaCorrect;maxScore=total*150;}
+  else if(gameMode===5){total=memTotal;correct=memMatched;maxScore=memTotal*150;}
+  else{total=snapCards.length;correct=snapCorrect;maxScore=total*100;}
+  const ratio=correct/total;
+  let stars=1;if(ratio>=0.5)stars=2;if(ratio>=0.8)stars=3;
+  // Record local
+  const rKey='vb_record_m'+gameMode;
+  const prev=parseInt(localStorage.getItem(rKey)||'0');
+  const isRecord=score>prev;
+  if(isRecord)localStorage.setItem(rKey,score);
+  for(let i=1;i<=3;i++)document.getElementById('star'+i).classList.toggle('earned',i<=stars);
+  const titles=['','Bom esforço! 👏','Muito bem! 🎉','Expert Digital! 🏆'];
+  const vbMsgs=['','Continua a praticar!<br>Vais melhorar! 💪','Fantástico! 🎉<br>Sabes proteger-te!','Incrível! 🌟<br>Especialista digital!'];
+  const endTexts={1:`Acertaste em ${correct} de ${total} rondas!`,2:`Completaste ${correct} de ${total} senhas com força máxima!`,3:`Identificaste ${correct} de ${total} emails corretamente!`,4:`Fizeste ${correct} de ${total} escolhas corretas!`,5:`Encontraste ${correct} de ${total} pares!`,6:`Acertaste em ${correct} de ${total} cartas!`};
+  document.getElementById('endTitle').textContent=titles[stars];
+  document.getElementById('endScore').textContent=score;
+  const maxEl=document.getElementById('endMaxScore');if(maxEl)maxEl.textContent='/ '+maxScore+' possíveis';
+  const recEl=document.getElementById('endRecord');
+  if(recEl){if(isRecord&&prev>0){recEl.innerHTML='🏆 <strong>Novo Recorde!</strong> (anterior: '+prev+')';recEl.style.color='#ffd600';}else if(prev>0){recEl.innerHTML='📊 Recorde: <strong>'+prev+'</strong>';recEl.style.color='rgba(0,229,255,.7)';}else{recEl.textContent='';}}
+  // Crachás
+  const newBadges=checkAndAwardBadges();
+  renderBadges(newBadges);
+  if(newBadges.length>0){setTimeout(()=>showToast('🏅 Crachá desbloqueado: '+newBadges[0].name+'!'),600);}
+  // Feedback de melhoria
+  renderFeedback(ratio,gameMode);
+  // Caderno de dicas
+  const cadEl=document.getElementById('endCaderno');
+  if(cadEl){if(dicas.length>0){cadEl.innerHTML='<div style="margin-top:12px;padding:10px 14px;background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.2);border-radius:12px;text-align:left;"><div style="font-family:\'Boogaloo\',cursive;color:#00e5ff;font-size:13px;margin-bottom:6px;">📓 Caderno de Dicas ('+dicas.length+')</div>'+dicas.map(d=>'<div style="font-size:11px;color:rgba(255,255,255,.6);padding:3px 0;border-top:1px solid rgba(255,255,255,.06);">💡 '+d+'</div>').join('')+'</div>';}else{cadEl.textContent='';}}
+  document.getElementById('endTxt').textContent=endTexts[gameMode];
+  document.getElementById('endVbMsg').innerHTML=vbMsgs[stars];
+  document.getElementById('endMod').style.display='flex';
+  if(stars===3)launchConfetti();speak(stars===3?'Incrível! És um verdadeiro especialista digital!':'Muito bem! Continua a praticar!');
+}
+
+// ═══════════════ CONFETTI ═══════════════
+function launchConfetti(){const canvas=document.getElementById('confettiCanvas');const ctx=canvas.getContext('2d');canvas.width=window.innerWidth;canvas.height=window.innerHeight;const colors=['#00e5ff','#00bcd4','#0077b6','#00c853','#7c3aed','#10b981','#38bdf8','#ffd600'];const pieces=[];for(let i=0;i<130;i++)pieces.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height*-1-20,w:Math.random()*8+4,h:Math.random()*5+3,color:colors[Math.floor(Math.random()*colors.length)],vy:Math.random()*3+2,vx:(Math.random()-.5)*2,rot:Math.random()*360,rv:(Math.random()-.5)*8,opacity:1});let frame=0;function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);let alive=false;pieces.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;if(frame>90)p.opacity=Math.max(0,p.opacity-.015);if(p.opacity<=0)return;alive=true;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.globalAlpha=p.opacity;ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});frame++;if(alive&&frame<220)requestAnimationFrame(draw);else ctx.clearRect(0,0,canvas.width,canvas.height);}requestAnimationFrame(draw);}
+
+showStart();
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    // Se jogo activo, pausa; se em pausa, retoma; se no menu, nada
+    const gameActive=document.getElementById('gameArea').style.display!=='none';
+    if(gameActive){togglePause();return;}
+    return;
+  }
+  if(e.key==='p'||e.key==='P'){
+    const gameActive=document.getElementById('gameArea').style.display!=='none';
+    if(gameActive)togglePause();
+    return;
+  }
+  if(paused)return; // bloquear input durante pausa
+  if(e.key==='m'||e.key==='M'){sndOn=!sndOn;const b=document.getElementById('btnSnd');if(b)b.textContent=sndOn?'🔊':'🔇';return;}
+  const num=parseInt(e.key);
+  if(num>=1&&num<=4){
+    if(gameMode===1&&!cacaAnswered){
+      const r=cacaRounds[cacaIdx];
+      if(r&&r.mode==='findAllDanger')toggleMultiCaca(num-1);
+      else if(r)answerCaca(num-1);
+    } else if(gameMode===3&&!phishAnswered){
+      if(num===1)answerPhishing(true);
+      else if(num===2)answerPhishing(false);
+    } else if(gameMode===6&&!snapAnswered){
+      if(num===1)answerSnap(true);
+      else if(num===2)answerSnap(false);
+    }
+  }
+  if(e.key==='Enter'||e.key===' '){
+    if(gameMode===1&&cacaMultiSelected.size===2&&!cacaAnswered){confirmMultiCaca();}
+  }
+});
+</script>
+</body>
+</html>
